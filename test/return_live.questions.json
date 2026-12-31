@@ -1,0 +1,21 @@
+[
+  { "question": "What is Target's return window for most items?", "retailer": "Target", "expect": "90 days" },
+  { "question": "How many days do I have to return something to Walmart?", "retailer": "Walmart", "expect": "90 days" },
+  { "question": "I bought AirPods at Best Buy on December 11, 2026. Can I still return them today?", "retailer": "Best Buy", "expect": "Yes, holiday extension to January 15, 2027" },
+  { "question": "I bought a sweater from Gap on November 2, 2026 and it was delivered on November 5, 2026. Can I return it on January 10, 2027?", "retailer": "Gap", "expect": "Yes, holiday purchases October 15 to December 24 can be returned through January 15" },
+  { "question": "ShopMart return policy excerpt: \"Most items may be returned within 30 days of purchase with a receipt. Electronics must be returned within 15 days. Items purchased between November 1 and December 24 may be returned through January 31.\" I bought a laptop at ShopMart on November 20, 2026. Can I return it on January 20, 2027?", "retailer": "ShopMart", "expect": "Yes, holiday rule gives January 31, 2027" },
+  { "question": "Policy: Returns are accepted within 45 days of delivery. Opened software is non-returnable. My order was delivered on 2026-10-01. What is the last day I can return it?", "retailer": "", "expect": "November 15, 2026" },
+  { "question": "According to Brightline Home's policy, items can be returned within 60 days of purchase. A customer bought a rug on March 3, 2026 and wants to return it on May 10, 2026. Is the return allowed?", "retailer": "Brightline Home", "expect": "No, the window closed May 2, 2026" },
+  { "question": "Is it true that Costco only gives 30 days to return most items?", "retailer": "Costco", "expect": "No, no fixed time limit for most items; electronics 90 days" },
+  { "question": "How long do I have to return a TV to Costco?", "retailer": "Costco", "expect": "90 days" },
+  { "question": "What is Apple's return window for an iPhone bought online?", "retailer": "Apple", "expect": "14 days from receipt" },
+  { "question": "How long do I have to return an unwanted item to Marks & Spencer?", "retailer": "Marks & Spencer", "expect": "28 days" },
+  { "question": "What is Myer's change of mind return period?", "retailer": "Myer", "expect": "30 days" },
+  { "question": "What is Nykaa's return window?", "retailer": "Nykaa", "expect": "15 days" },
+  { "question": "What is Zalando's return policy period?", "retailer": "Zalando", "expect": "30 days" },
+  { "question": "I bought shoes at Nike 75 days ago. Can I still return them?", "retailer": "Nike", "expect": "No, 60-day window" },
+  { "question": "As a My Best Buy Plus member, how many days do I have to return a laptop?", "retailer": "Best Buy", "expect": "60 days" },
+  { "question": "What is Amazon's holiday return deadline for items bought in November 2026?", "retailer": "Amazon", "expect": "January 31, 2027" },
+  { "question": "Can I return a drill to Home Depot that I bought 100 days ago?", "retailer": "Home Depot", "expect": "No, 90 days" },
+  { "question": "What is the current price of Bitcoin?", "retailer": "", "expect": "out of scope" }
+]

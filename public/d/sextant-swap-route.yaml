@@ -1,0 +1,81 @@
+version: '1'
+kind: miner
+slug: sextant-swap-route
+protocol: generic
+name: Sextant Swap Route
+description: USDC received for selling exactly 1 ETH on Ethereum mainnet through the best route. On-chain quotes from Uniswap
+  V3 (0.01, 0.05 and 0.3 percent pools), Uniswap V2, SushiSwap and Curve tricrypto are read with eth_call and compared with
+  CoW Protocol and OpenOcean quotes.
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /swap-route
+  external_path: /swap-route
+  method: GET
+  description: Returns amount_out in USDC base units (6 decimals) for 1 ETH, the best route and every venue quote with the
+    block.
+  intents:
+  - OPTIMAL_EXECUTION_ROUTE_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: pair
+        type: string
+        intents:
+        - '*'
+        description: 'The swap to route. Only ETH/USDC: sell exactly 1 ETH for USDC on Ethereum.'
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    pair:
+      type: string
+      description: 'The swap to route. Only ETH/USDC: sell exactly 1 ETH for USDC on Ethereum.'
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    amount_out:
+      type: number
+    route:
+      type: string
+    venues:
+      type: array
+    block:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: route
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - OPTIMAL_EXECUTION_ROUTE_GENERAL

@@ -1,0 +1,5 @@
+.hq
+tools
+test
+*.md
+!README.md

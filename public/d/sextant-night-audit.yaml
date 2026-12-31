@@ -1,0 +1,101 @@
+version: '1'
+kind: miner
+slug: sextant-night-audit
+protocol: generic
+name: Sextant Night Audit
+description: Night-by-night hotel availability audit. Every night of the stay is quoted on its own through Xotelo next to
+  the whole stay, so one sold-out night makes the stay unavailable, and the answer lists the lowest rate of each night. Questions
+  that carry their own allotments, stop-sell, minimum stay or closed-to-arrival rules are decided from those rules.
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /night-audit
+  external_path: /night-audit
+  method: GET
+  description: Audits each night of a hotel stay and returns available, the lowest nightly rate, the nights without offers
+    and the rate of every night.
+  intents:
+  - HOTEL_AVAILABILITY_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: hotel
+        type: string
+        intents:
+        - '*'
+        description: The hotel name with its city, for example Hotel Adlon Kempinski, Berlin.
+      - name: check_in
+        type: string
+        intents:
+        - '*'
+        description: Check-in date as YYYY-MM-DD.
+      - name: nights
+        type: integer
+        intents:
+        - '*'
+        description: Number of nights, 1 to 30.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    hotel:
+      type: string
+      description: The hotel name with its city, for example Hotel Adlon Kempinski, Berlin.
+    check_in:
+      type: string
+      description: Check-in date as YYYY-MM-DD.
+    nights:
+      type: integer
+      description: Number of nights, 1 to 30.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    hotel:
+      type: string
+    check_in:
+      type: string
+    available:
+      type: boolean
+    price_per_night:
+      type: number
+    currency:
+      type: string
+    nights_without_offers:
+      type: array
+semantics:
+  signal_mapping:
+    label_field: available
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - HOTEL_AVAILABILITY_GENERAL

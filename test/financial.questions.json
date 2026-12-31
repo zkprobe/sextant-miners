@@ -1,0 +1,186 @@
+[
+  {
+    "id": "aapl-rev-fy23",
+    "params": {
+      "asset": "Apple",
+      "question": "What was Apple's total net sales (revenue) for fiscal year 2023 as reported in its Form 10-K?"
+    },
+    "check": "SEC companyfacts AAPL RevenueFromContractWithCustomerExcludingAssessedTax, accn 0000320193-23-000106, 2022-09-25 to 2023-09-30"
+  },
+  {
+    "id": "msft-eps-q3fy24",
+    "params": {
+      "asset": "Microsoft",
+      "question": "What diluted EPS did Microsoft report in its 10-Q for the quarter ended March 31, 2024?"
+    },
+    "check": "SEC companyfacts MSFT EarningsPerShareDiluted 2024-01-01 to 2024-03-31"
+  },
+  {
+    "id": "nvda-ni-fy24",
+    "params": {
+      "asset": "NVIDIA",
+      "question": "What was NVIDIA's net income for fiscal year 2024?"
+    },
+    "check": "SEC companyfacts NVDA NetIncomeLoss, 10-K fy 2024, period ending 2024-01-28"
+  },
+  {
+    "id": "googl-rd-2023",
+    "params": {
+      "asset": "Alphabet",
+      "question": "How much did Alphabet spend on research and development in 2023 according to its 10-K?"
+    },
+    "check": "SEC companyfacts GOOGL ResearchAndDevelopmentExpense FY2023"
+  },
+  {
+    "id": "tsla-assets-2023",
+    "params": {
+      "asset": "Tesla",
+      "question": "What were Tesla's total assets as of December 31, 2023?"
+    },
+    "check": "SEC companyfacts TSLA Assets instant 2023-12-31"
+  },
+  {
+    "id": "amzn-ocf-fy22",
+    "params": {
+      "asset": "Amazon",
+      "question": "What was Amazon's net cash provided by operating activities in FY2022?"
+    },
+    "check": "SEC companyfacts AMZN NetCashProvidedByUsedInOperatingActivities FY2022"
+  },
+  {
+    "id": "meta-rev-threshold",
+    "params": {
+      "asset": "Meta",
+      "question": "Did Meta Platforms' revenue for fiscal year 2023 exceed $130 billion?"
+    },
+    "check": "SEC companyfacts META Revenues FY2023"
+  },
+  {
+    "id": "aapl-rev-q4fy23",
+    "params": {
+      "asset": "Apple",
+      "question": "What was Apple's revenue in Q4 fiscal 2023?"
+    },
+    "check": "FY2023 revenue minus nine months to 2023-07-01 from the Q3 10-Q"
+  },
+  {
+    "id": "eth-tvl-date",
+    "params": {
+      "asset": "Ethereum",
+      "question": "What was the total value locked (TVL) on the Ethereum chain on 2024-01-01 according to DefiLlama?"
+    },
+    "check": "DefiLlama historicalChainTvl/Ethereum at unix 1704067200"
+  },
+  {
+    "id": "aave-tvl-date",
+    "params": {
+      "asset": "Aave",
+      "question": "What was Aave's TVL on 2025-06-01 according to DefiLlama?"
+    },
+    "check": "DefiLlama protocol/aave tvl at unix 1748736000"
+  },
+  {
+    "id": "us-debt-date",
+    "params": {
+      "asset": "US public debt",
+      "question": "What was the total US public debt outstanding on January 2, 2024?"
+    },
+    "check": "FiscalData debt_to_penny record_date 2024-01-02"
+  },
+  {
+    "id": "us-debt-weekend",
+    "params": {
+      "asset": "US debt",
+      "question": "How much debt was held by the public on Sunday, March 31, 2024 according to Treasury Debt to the Penny?"
+    },
+    "check": "FiscalData debt_to_penny last record on or before 2024-03-31"
+  },
+  {
+    "id": "btc-live",
+    "params": {
+      "asset": "Bitcoin",
+      "question": "What is Bitcoin's current market capitalization?"
+    },
+    "check": "CoinPaprika btc-bitcoin quotes.USD.market_cap"
+  },
+  {
+    "id": "aapl-live",
+    "params": {
+      "asset": "Apple",
+      "question": "What is Apple's market cap right now?"
+    },
+    "check": "Nasdaq AAPL summary MarketCap"
+  },
+  {
+    "id": "brk-live",
+    "params": {
+      "asset": "Berkshire Hathaway",
+      "question": "What is the market capitalization of Berkshire Hathaway?"
+    },
+    "check": "Nasdaq BRK.B summary MarketCap (SEC has no single-class share count)"
+  },
+  {
+    "id": "tsm-rev-2023",
+    "params": {
+      "asset": "TSMC",
+      "question": "What revenue did Taiwan Semiconductor report for fiscal year 2023 in its 20-F?"
+    },
+    "check": "SEC companyfacts TSM ifrs-full:Revenue FY2023 in TWD"
+  },
+  {
+    "id": "own-data",
+    "params": {
+      "asset": "XYZ",
+      "question": "Snapshot taken 2024-05-01: XYZ token price $2.50, circulating supply 400 million tokens. What is XYZ's market cap?"
+    },
+    "check": "2.50 x 400,000,000 = 1,000,000,000"
+  },
+  {
+    "id": "forecast",
+    "params": {
+      "asset": "Solana",
+      "question": "Will Solana's market cap exceed $200 billion next year?"
+    },
+    "check": "Out of scope: no forecast, gives live CoinPaprika value"
+  },
+  {
+    "id": "wrong-param",
+    "params": {
+      "asset": "Bitcoin",
+      "question": "What was Microsoft's total revenue for fiscal year 2024?"
+    },
+    "check": "Question names Microsoft; asset param is wrong. SEC MSFT revenue FY2024 ending 2024-06-30"
+  },
+  {
+    "id": "eth-symbol-collision",
+    "params": {
+      "asset": "ETH",
+      "question": "What is the market cap of Ethereum?"
+    },
+    "check": "CoinPaprika eth-ethereum, not the Grayscale ETF with ticker ETH"
+  },
+  {
+    "id": "msft-mcap-dated",
+    "params": {
+      "asset": "Microsoft",
+      "question": "What was Microsoft's market cap on 2024-06-28?"
+    },
+    "check": "Nasdaq close 2024-06-28 times SEC cover-page shares dated on or before that day"
+  },
+  {
+    "id": "amzn-fcf-2023",
+    "params": {
+      "asset": "Amazon",
+      "question": "What was Amazon's free cash flow in 2023?"
+    },
+    "check": "OCF 84,946M minus PaymentsToAcquireProductiveAssets 52,729M"
+  },
+  {
+    "id": "weather",
+    "params": {
+      "asset": "",
+      "question": "What is the weather in Paris tomorrow?"
+    },
+    "check": "Out of scope, no figure"
+  }
+]

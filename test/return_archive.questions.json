@@ -1,0 +1,17 @@
+[
+  { "question": "What was Best Buy's standard return window in November 2023?", "retailer": "Best Buy", "expect": "15 days" },
+  { "question": "I bought a TV at Best Buy on November 20, 2023. Could I still return it on January 10, 2024?", "retailer": "Best Buy", "expect": "Yes, 2023 holiday extension into mid January 2024" },
+  { "question": "What was Walmart's return window as of March 2024?", "retailer": "Walmart", "expect": "90 days" },
+  { "question": "As of June 2022, how many days did Target give for returning most items?", "retailer": "Target", "expect": "90 days" },
+  { "question": "What was Kohl's return window in 2021?", "retailer": "Kohl's", "expect": "180 days (policy then in force)" },
+  { "question": "What was Apple's return window in December 2024?", "retailer": "Apple", "expect": "14 days" },
+  { "question": "Under Lowe's policy in effect in January 2025, how many days did customers have to return most items?", "retailer": "Lowe's", "expect": "90 days" },
+  { "question": "I ordered from ASOS on 2025-03-01 and it was delivered on 2025-03-04. What was the last day to return it under the policy then?", "retailer": "ASOS", "expect": "April 1, 2025 (28 days from delivery)" },
+  { "question": "What was Amazon's return window for most items as of 2023?", "retailer": "Amazon", "expect": "30 days" },
+  { "question": "What was Nordstrom's return time limit in 2021?", "retailer": "Nordstrom", "expect": "no fixed time limit" },
+  { "question": "What is Zappos's return window according to its latest archived policy page?", "retailer": "Zappos", "expect": "60 days" },
+  { "question": "Archived policy snapshot (2021-05-01): \"Unopened items may be returned within 90 days of purchase. Electronics must be returned within 30 days.\" A customer bought headphones on 2021-04-10. Was a return on 2021-05-20 within the window?", "retailer": "Gadget Hub", "expect": "No, electronics deadline May 10, 2021" },
+  { "question": "What was Macy's return window in 2022?", "retailer": "Macy's", "expect": "90 days (before the 2023 change to 30 days)" },
+  { "question": "I bought a laptop from Argos on 1 December 2025. Could I return it on 20 January 2026?", "retailer": "Argos", "expect": "Yes, Christmas extension to 31 January 2026" },
+  { "question": "Who won the 2022 World Cup?", "retailer": "", "expect": "out of scope" }
+]

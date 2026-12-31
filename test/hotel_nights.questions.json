@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "live",
+  "q": "Audit Marina Bay Sands, Singapore night by night from 2027-01-20 for 3 nights: is every night available?",
+  "expect": {
+   "available": true
+  }
+ },
+ {
+  "kind": "live",
+  "q": "Is the Savoy in London available every night from 2027-02-14 to 2027-02-17?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Can I stay at Park Hyatt Tokyo for 2 nights from 2027-03-01? Which night is cheapest?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "live",
+  "q": "Is Raffles Hotel Singapore sold out on any night between 2027-02-10 and 2027-02-13?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Does ibis Paris Gare du Nord have rooms from 10 to 12 March 2027?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "edge",
+  "q": "Check Marina Bay Sands night by night for 2027-09-18 to 2027-09-21. Which nights have no offers?",
+  "expect": {
+   "available": null
+  },
+  "note": "stay around a date that had no offers"
+ },
+ {
+  "kind": "edge",
+  "q": "Is Four Seasons Hotel George V in Paris available for 16 nights from 2027-04-01?",
+  "expect": {
+   "available": null
+  },
+  "note": "longer than the 14-night audit cap"
+ },
+ {
+  "kind": "data",
+  "q": "Allotment for Hotel Lumen, Lisbon:\n| Date | Rooms | Rate (EUR) | Restriction |\n|---|---|---|---|\n| 2027-03-10 | 4 | 120 | |\n| 2027-03-11 | 0 | 120 | stop-sell |\n| 2027-03-12 | 3 | 135 | |\nCan a guest book 2 nights arriving 2027-03-10?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Seaview Inn inventory: 10 Mar 2027: 5 rooms at $150; 11 Mar 2027: 2 rooms at $160, MLOS 3; 12 Mar 2027: 1 room at $170, CTA. A guest wants to arrive on 10 March 2027 for 3 nights. Is it available? Which night is cheapest?",
+  "expect": {
+   "available": true,
+   "price_per_night": 150
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Seaview Inn inventory: 10 Mar 2027: 5 rooms at $150; 11 Mar 2027: 2 rooms at $160, MLOS 3; 12 Mar 2027: 1 room at $170, CTA. Can a guest arrive on 12 March 2027 for 1 night?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "date,rooms,rate,cta,ctd\n2027-06-01,3,200,no,no\n2027-06-02,2,210,no,no\n2027-06-03,1,190,no,yes\nA group needs 2 rooms at Hotel Kanal Amsterdam, arriving 2027-06-01 for 2 nights. Can they book?",
+  "expect": {
+   "available": false
+  },
+  "note": "departure date 2027-06-03 is closed to departure"
+ },
+ {
+  "kind": "data",
+  "q": "Hotel Alpenrose restrictions (minimum stay through applies to every night of the stay): 2027-07-10: 4 rooms, min stay 1; 2027-07-11: 4 rooms, min stay 3. Can a guest book 2 nights from 2027-07-10?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Night-by-night search for Hotel Lumen Lisbon: 2027-03-10: Booking.com EUR 120; 2027-03-11: no offers; 2027-03-12: Expedia EUR 135. Is a 3-night stay from 2027-03-10 available?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Hotel Miramar has a 3-night minimum stay for Friday arrivals and is closed to arrival on Sundays. Can a guest book 3 nights arriving Friday 2027-05-14?",
+  "expect": {
+   "available": true
+  }
+ },
+ {
+  "kind": "data",
+  "q": "The Grand Hotel Oslo: stop-sell on 2027-04-03. A guest asks for 2027-04-01 to 2027-04-03. Is the stay possible?",
+  "expect": {
+   "available": true
+  },
+  "note": "the stop-sell night is the departure date, not a stay night"
+ },
+ {
+  "kind": "data",
+  "q": "Room inventory JSON for Casa Azul: [{\"date\":\"2027-05-01\",\"available\":2,\"stop_sell\":false},{\"date\":\"2027-05-02\",\"available\":0,\"stop_sell\":true}]. Is a 2-night stay from 2027-05-01 available?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Given the following PMS extract for Hotel Boreal (Montreal): Feb 5 2027 - 3 rooms - CAD 189; Feb 6 2027 - stop sell; Feb 7 2027 - 2 rooms - CAD 199. Can we confirm a booking for Feb 5 to Feb 7?",
+  "expect": {
+   "available": false
+  },
+  "note": "stay nights are Feb 5 and Feb 6"
+ },
+ {
+  "kind": "out_of_scope",
+  "q": "What is Apple's market cap today?",
+  "expect": {
+   "available": false
+  }
+ }
+]

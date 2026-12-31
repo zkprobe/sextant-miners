@@ -1,0 +1,160 @@
+[
+ {
+  "kind": "live",
+  "q": "Is Marina Bay Sands in Singapore available for 2 nights from 2027-01-20?",
+  "expect": {
+   "available": true
+  }
+ },
+ {
+  "kind": "live",
+  "q": "Check availability at The Savoy, London: check-in 14 February 2027, check-out 17 February 2027. What is the lowest nightly rate in GBP?",
+  "expect": {
+   "available": true,
+   "currency": "GBP"
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Are there rooms at Hôtel Ritz Paris on March 5, 2027 for 3 nights?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Can I book Park Hyatt Tokyo from Jan 15 to Jan 18, 2027?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "live",
+  "q": "Is the Shangri-La Hotel Singapore sold out on Feb 12-14, 2027?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Does the Hilton London Metropole have a room on 2027-04-08 for one night? Price in EUR please.",
+  "expect": {
+   "available": null,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "name_city",
+  "q": "Is YOTEL Singapore Orchard Road available for 2 nights from 2027-02-03?",
+  "expect": {
+   "available": null
+  }
+ },
+ {
+  "kind": "edge",
+  "q": "Is Marina Bay Sands available on 2027-09-20 for 1 night?",
+  "expect": {
+   "available": null
+  },
+  "note": "date with no channel offers in earlier probes"
+ },
+ {
+  "kind": "edge",
+  "q": "Is Burj Al Arab in Dubai available from 2028-03-01 for 2 nights?",
+  "expect": {
+   "available": false
+  },
+  "note": "beyond the booking window"
+ },
+ {
+  "kind": "edge",
+  "q": "Is this hotel available?",
+  "params": {
+   "hotel": "Raffles Hotel Singapore",
+   "check_in": "2027-02-10",
+   "nights": "2"
+  },
+  "expect": {
+   "available": null
+  },
+  "note": "stay only in the parameters"
+ },
+ {
+  "kind": "data",
+  "q": "Recorded search for Hotel Arts Barcelona, 2027-04-02 to 2027-04-04: Booking.com EUR 410, Expedia EUR 398, Agoda sold out. Is the hotel available and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 398,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Recorded Xotelo search for Hotel Sacher Wien, 2027-05-02 to 2027-05-04: {\"result\":{\"chk_in\":\"2027-05-02\",\"chk_out\":\"2027-05-04\",\"currency\":\"EUR\",\"rates\":[]}}. Was the stay available?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Recorded search, The Langham Sydney, 3 nights from 2027-08-09: Booking.com AUD 1,140 total for the stay, Expedia AUD 1,185 total, Hotels.com sold out. Is it available and what is the lowest price per night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 380,
+   "currency": "AUD"
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Allotment for Hotel Lumen, Lisbon:\n| Date | Rooms | Rate (EUR) | Restriction |\n|---|---|---|---|\n| 2027-03-10 | 4 | 120 | |\n| 2027-03-11 | 0 | 120 | stop-sell |\n| 2027-03-12 | 3 | 135 | |\nCan a guest book 2 nights arriving 2027-03-10?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Seaview Inn inventory: 10 Mar 2027: 5 rooms at $150; 11 Mar 2027: 2 rooms at $160, MLOS 3; 12 Mar 2027: 1 room at $170, CTA. A guest wants to arrive on 10 March 2027 for 3 nights. Is it available and what does the stay cost?",
+  "expect": {
+   "available": true,
+   "price_per_night": 160
+  },
+  "note": "minimum stay applies on arrival date only; total 480"
+ },
+ {
+  "kind": "data",
+  "q": "On 2026-12-28 a recorded search for The Peninsula Hong Kong, 2027-03-20 to 2027-03-22, returned no offers on any channel. Is the hotel available for those dates?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "Hotel Miramar has a 3-night minimum stay for Friday arrivals and is closed to arrival on Sundays. Can a guest book 2 nights arriving Friday 2027-05-14?",
+  "expect": {
+   "available": false
+  }
+ },
+ {
+  "kind": "data",
+  "q": "As of 2026-12-20 the hotel website for Hotel Indigo Lisbon showed 'Only 2 rooms left' for 2027-03-01 to 2027-03-03. Was the hotel available?",
+  "expect": {
+   "available": true
+  },
+  "note": "snapshot statement; the as-of date is not the stay"
+ },
+ {
+  "kind": "name_city",
+  "q": "Does the Plaza Hotel in New York have vacancy on Christmas Eve 2027?",
+  "expect": {
+   "available": null
+  },
+  "note": "holiday date"
+ },
+ {
+  "kind": "out_of_scope",
+  "q": "What is the cheapest flight from London to Paris on 2027-02-01?",
+  "expect": {
+   "available": false
+  }
+ }
+]

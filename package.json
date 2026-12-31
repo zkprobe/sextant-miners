@@ -1,0 +1,9 @@
+{
+  "name": "sextant-miners",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eight Telegraph miners for hotel availability, return policies, market data, swap routing, media provenance and regulatory filings.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" }
+}

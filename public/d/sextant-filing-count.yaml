@@ -1,0 +1,88 @@
+version: '1'
+kind: miner
+slug: sextant-filing-count
+protocol: generic
+name: Sextant Filing Count
+description: Counts and details of regulatory filings for a company or concern over a period. SEC EDGAR submissions give form
+  types, filing and report dates, acceptance times, accession numbers, 8-K items and amendments. Federal Register documents
+  cover agencies, products and concerns that are not SEC issuers.
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /filing-count
+  external_path: /filing-count
+  method: GET
+  description: Returns filing_count for the entity and period, the matching filings newest first and their links.
+  intents:
+  - REGULATORY_FILING_MONITOR_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: entity
+        type: string
+        intents:
+        - '*'
+        description: Company, product or concern, for example Apple Inc, Boeing or lithium batteries.
+      - name: period
+        type: string
+        intents:
+        - '*'
+        description: Period to search, for example last 12 months, 2024, Q3 2025 or 2025-01-01 to 2025-06-30.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    entity:
+      type: string
+      description: Company, product or concern, for example Apple Inc, Boeing or lithium batteries.
+    period:
+      type: string
+      description: Period to search, for example last 12 months, 2024, Q3 2025 or 2025-01-01 to 2025-06-30.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    entity:
+      type: string
+    filing_count:
+      type: integer
+    filings:
+      type: array
+    urls:
+      type: array
+semantics:
+  signal_mapping:
+    label_field: filing_count
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - REGULATORY_FILING_MONITOR_GENERAL

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sextant miners</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1d2433}code{background:#eef1f6;padding:.1rem .3rem;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde2ea;padding:.4rem;text-align:left;vertical-align:top}</style>
+</head><body>
+<h1>Sextant miners</h1>
+<p>Eight Telegraph miners on the Ethereum Sepolia devnode. Each one answers one Intent from named public sources and returns the Intent's own fields with the sources it read. Every endpoint takes the request as <code>question</code>, plus the typed parameters in its descriptor.</p>
+<table>
+<tr><th>Miner</th><th>Intent</th><th>Route</th><th>Descriptor</th></tr>
+<tr><td>Sextant Stay Rates</td><td>HOTEL_AVAILABILITY_GENERAL</td><td><code>/stay-rates</code></td><td><a href="/d/sextant-stay-rates.yaml">YAML</a></td></tr>
+<tr><td>Sextant Night Audit</td><td>HOTEL_AVAILABILITY_GENERAL</td><td><code>/night-audit</code></td><td><a href="/d/sextant-night-audit.yaml">YAML</a></td></tr>
+<tr><td>Sextant Market Cap</td><td>FINANCIAL_DATA_GENERAL</td><td><code>/market-cap</code></td><td><a href="/d/sextant-market-cap.yaml">YAML</a></td></tr>
+<tr><td>Sextant Return Terms</td><td>RETURN_POLICY_VERIFY_GENERAL</td><td><code>/return-terms</code></td><td><a href="/d/sextant-return-terms.yaml">YAML</a></td></tr>
+<tr><td>Sextant Return Archive</td><td>RETURN_POLICY_VERIFY_GENERAL</td><td><code>/return-archive</code></td><td><a href="/d/sextant-return-archive.yaml">YAML</a></td></tr>
+<tr><td>Sextant Swap Route</td><td>OPTIMAL_EXECUTION_ROUTE_GENERAL</td><td><code>/swap-route</code></td><td><a href="/d/sextant-swap-route.yaml">YAML</a></td></tr>
+<tr><td>Sextant Media Provenance</td><td>MEDIA_AUTHENTICITY_CHECK_GENERAL</td><td><code>/media-provenance</code></td><td><a href="/d/sextant-media-provenance.yaml">YAML</a></td></tr>
+<tr><td>Sextant Filing Count</td><td>REGULATORY_FILING_MONITOR_GENERAL</td><td><code>/filing-count</code></td><td><a href="/d/sextant-filing-count.yaml">YAML</a></td></tr>
+</table>
+<p>Example: <code>curl -G https://sextant-miners.vercel.app/swap-route --data-urlencode "question=How much USDC does selling 1 ETH return on Ethereum?"</code></p>
+<p>Source: <a href="https://github.com/zkprobe/sextant-miners">github.com/zkprobe/sextant-miners</a></p>
+</body></html>

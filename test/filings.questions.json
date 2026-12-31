@@ -1,0 +1,182 @@
+[
+  {
+    "id": "aapl-10k-fy23",
+    "params": {
+      "entity": "Apple Inc.",
+      "period": "fiscal year 2023",
+      "question": "Was Apple's Form 10-K for fiscal year 2023 filed and on what date?"
+    },
+    "check": "EDGAR submissions AAPL 10-K reportDate 2023-09-30"
+  },
+  {
+    "id": "tsla-8k-2023",
+    "params": {
+      "entity": "Tesla",
+      "period": "2023",
+      "question": "How many Form 8-K filings did Tesla file in calendar year 2023?"
+    },
+    "check": "Count form == 8-K with filingDate in 2023 (8-K/A excluded)"
+  },
+  {
+    "id": "aapl-accept",
+    "params": {
+      "entity": "Apple",
+      "question": "What is the EDGAR acceptance timestamp of Apple's 10-K for fiscal 2023?"
+    },
+    "check": "acceptanceDateTime 2023-11-02T22:08:27Z, index page shows 18:08:27"
+  },
+  {
+    "id": "accn-lookup",
+    "params": {
+      "entity": "",
+      "question": "Which form and reporting period does accession number 0000320193-24-000006 belong to?"
+    },
+    "check": "AAPL 10-Q period 2023-12-30"
+  },
+  {
+    "id": "aapl-8k-items",
+    "params": {
+      "entity": "Apple",
+      "question": "Which Items does Apple's Form 8-K filed on February 1, 2024 report?"
+    },
+    "check": "items 2.02,9.01"
+  },
+  {
+    "id": "agent-8k-item",
+    "params": {
+      "entity": "Apple",
+      "question": "Does the 8-K with accession 0001140361-24-010155 report Item 5.07?"
+    },
+    "check": "Filed by an agent; items 5.07"
+  },
+  {
+    "id": "msft-10q-ni",
+    "params": {
+      "entity": "Microsoft",
+      "question": "What net income does Microsoft's 10-Q for the quarter ended March 31, 2024 report?"
+    },
+    "check": "SEC companyfacts MSFT NetIncomeLoss 2024-01-01 to 2024-03-31"
+  },
+  {
+    "id": "excerpt-latest",
+    "params": {
+      "entity": "Example Corp",
+      "question": "Excerpt of EDGAR filings for Example Corp as of 2024-06-01:\n- 10-K filed 2024-02-20 for period 2023-12-31\n- 8-K filed 2024-04-25\n- 10-K/A filed 2024-04-29 for period 2023-12-31\n- 10-Q filed 2024-05-02 for period 2024-03-31\nWhich filing is the latest in this excerpt?"
+    },
+    "check": "10-Q filed 2024-05-02"
+  },
+  {
+    "id": "excerpt-count",
+    "params": {
+      "entity": "Example Corp",
+      "question": "Filing index excerpt: 8-K filed 2024-01-10; 8-K filed 2024-02-15; 8-K/A filed 2024-02-20; 10-K filed 2024-03-01 for period 2023-12-31; 8-K filed 2024-03-20. How many 8-K filings does the excerpt list?"
+    },
+    "check": "3 (8-K/A is not an 8-K)"
+  },
+  {
+    "id": "aapl-10ka",
+    "params": {
+      "entity": "Apple",
+      "question": "Did Apple file a 10-K/A amendment for fiscal year 2023?"
+    },
+    "check": "No 10-K/A for that period in submissions"
+  },
+  {
+    "id": "msft-10q-12m",
+    "params": {
+      "entity": "Microsoft",
+      "period": "last 12 months",
+      "question": "How many 10-Q reports has Microsoft filed in the last 12 months?"
+    },
+    "check": "Count 10-Q filingDate within 12 months of today"
+  },
+  {
+    "id": "tsm-20f",
+    "params": {
+      "entity": "TSMC",
+      "question": "Was Taiwan Semiconductor's Form 20-F for fiscal year 2023 filed and when?"
+    },
+    "check": "20-F reportDate 2023-12-31 filed 2024-04-18"
+  },
+  {
+    "id": "tsm-10k",
+    "params": {
+      "entity": "TSMC",
+      "question": "Did TSMC file a 10-K for fiscal 2023?"
+    },
+    "check": "No; it files 20-F"
+  },
+  {
+    "id": "aapl-10k-old",
+    "params": {
+      "entity": "Apple",
+      "question": "How many 10-K filings did Apple file between January 1, 2010 and December 31, 2012?"
+    },
+    "check": "Older submissions page; 3 originals"
+  },
+  {
+    "id": "tsla-8k-aug",
+    "params": {
+      "entity": "Tesla",
+      "question": "Which items did Tesla's 8-K filed on August 7, 2023 report?"
+    },
+    "check": "items 5.02"
+  },
+  {
+    "id": "aapl-latest-10q",
+    "params": {
+      "entity": "Apple",
+      "question": "What is Apple's most recent 10-Q filing?"
+    },
+    "check": "Newest 10-Q in submissions"
+  },
+  {
+    "id": "fr-epa-pfas",
+    "params": {
+      "entity": "EPA",
+      "period": "2024",
+      "question": "How many rules about PFAS did the EPA publish in the Federal Register in 2024?"
+    },
+    "check": "federalregister.gov count, agency EPA, term PFAS, type RULE, 2024"
+  },
+  {
+    "id": "out-of-scope",
+    "params": {
+      "entity": "",
+      "question": "What is the weather in Paris tomorrow?"
+    },
+    "check": "Out of scope: no filer, count 0"
+  },
+  {
+    "id": "meta-deadline",
+    "params": {
+      "entity": "Meta",
+      "question": "Did Meta file its 10-K for fiscal 2024 before February 5, 2025?"
+    },
+    "check": "10-K filed 2025-01-30, before the date"
+  },
+  {
+    "id": "nvda-fiscal-q",
+    "params": {
+      "entity": "NVIDIA",
+      "question": "When did NVIDIA file its 10-Q for the second quarter of fiscal 2025?"
+    },
+    "check": "XBRL fy 2025 fp Q2, period 2024-07-28"
+  },
+  {
+    "id": "spacex-form-d",
+    "params": {
+      "entity": "",
+      "question": "How many Form D filings has Space Exploration Technologies filed since 2020-01-01?"
+    },
+    "check": "Issuer without a ticker, found by EDGAR company search"
+  },
+  {
+    "id": "tsla-amended",
+    "params": {
+      "entity": "Tesla",
+      "question": "Was the 10-K for fiscal 2021 by Tesla amended?"
+    },
+    "check": "10-K/A filed 2022-05-02 for period 2021-12-31"
+  }
+]

@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: sextant-market-cap
+protocol: generic
+name: Sextant Market Cap
+description: 'Market capitalisation and dated fundamentals for companies, tokens and markets. US listed companies: shares
+  outstanding and 10-K or 10-Q figures (revenue, net income, EPS, assets, cash flow) from SEC EDGAR XBRL company facts, with
+  the live market capitalisation from Nasdaq. Tokens: CoinPaprika, CoinLore or CoinGecko. Chain and protocol TVL from DefiLlama
+  and US public debt from Treasury FiscalData.'
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /market-cap
+  external_path: /market-cap
+  method: GET
+  description: Returns market_cap_usd, 24 hour volume and the other figures the question asks for, each with its period and
+    source.
+  intents:
+  - FINANCIAL_DATA_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: asset
+        type: string
+        intents:
+        - '*'
+        description: Company, ticker, token or market, for example Apple, NVDA, Solana or Ethereum TVL.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    asset:
+      type: string
+      description: Company, ticker, token or market, for example Apple, NVDA, Solana or Ethereum TVL.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    asset:
+      type: string
+    market_cap_usd:
+      type: number
+    volume_24h_usd:
+      type: number
+    metrics:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: metrics
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FINANCIAL_DATA_GENERAL

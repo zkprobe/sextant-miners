@@ -1,0 +1,99 @@
+version: '1'
+kind: miner
+slug: sextant-stay-rates
+protocol: generic
+name: Sextant Stay Rates
+description: Live hotel availability and the lowest nightly rate for a named hotel and stay. The hotel is matched to its TripAdvisor
+  property through Wikidata or the Xotelo city list, then Xotelo returns the current offers of booking channels such as Booking.com,
+  Expedia, Agoda and the hotel's own site. Rooms count as available when at least one channel quotes the whole stay.
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /stay-rates
+  external_path: /stay-rates
+  method: GET
+  description: Checks whether a hotel has rooms for a check-in date and number of nights and returns available, the lowest
+    nightly rate, its currency and the channels that quote it.
+  intents:
+  - HOTEL_AVAILABILITY_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: hotel
+        type: string
+        intents:
+        - '*'
+        description: The hotel name with its city, for example Marina Bay Sands, Singapore.
+      - name: check_in
+        type: string
+        intents:
+        - '*'
+        description: Check-in date as YYYY-MM-DD.
+      - name: nights
+        type: integer
+        intents:
+        - '*'
+        description: Number of nights, 1 to 30.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    hotel:
+      type: string
+      description: The hotel name with its city, for example Marina Bay Sands, Singapore.
+    check_in:
+      type: string
+      description: Check-in date as YYYY-MM-DD.
+    nights:
+      type: integer
+      description: Number of nights, 1 to 30.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    hotel:
+      type: string
+    check_in:
+      type: string
+    available:
+      type: boolean
+    price_per_night:
+      type: number
+    currency:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: available
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - HOTEL_AVAILABILITY_GENERAL

@@ -1,0 +1,79 @@
+version: '1'
+kind: miner
+slug: sextant-media-provenance
+protocol: generic
+name: Sextant Media Provenance
+description: 'Whether an image is an authentic photograph, edited or AI-generated, decided from provenance first: the Wikimedia
+  Commons file record (author, date, source, licence, AI-generated categories) and the file''s own metadata (EXIF, XMP digital
+  source type, C2PA manifest, generator text chunks). Without provenance the verdict stays Likely or Inconclusive.'
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /media-provenance
+  external_path: /media-provenance
+  method: GET
+  description: Returns a verdict (Authentic, Likely authentic, Manipulated, Likely manipulated, Synthetic or Inconclusive),
+    its confidence, the evidence and a short summary.
+  intents:
+  - MEDIA_AUTHENTICITY_CHECK_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: media_url
+        type: string
+        intents:
+        - '*'
+        description: Public URL of the image or of its Wikimedia Commons file page.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    media_url:
+      type: string
+      description: Public URL of the image or of its Wikimedia Commons file page.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    verdict:
+      type: string
+    evidence:
+      type: array
+    summary:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - MEDIA_AUTHENTICITY_CHECK_GENERAL

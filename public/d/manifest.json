@@ -1,0 +1,66 @@
+[
+ {
+  "registration_id": 6643,
+  "slug": "sextant-stay-rates",
+  "intent": "HOTEL_AVAILABILITY_GENERAL",
+  "route": "/stay-rates",
+  "url": "https://sextant-miners.vercel.app/d/sextant-stay-rates.yaml",
+  "sha256": "f9cb9ba174887332920375174fcf18d519c127e3854d9d9a3abb0f19d8938902"
+ },
+ {
+  "registration_id": 6969,
+  "slug": "sextant-night-audit",
+  "intent": "HOTEL_AVAILABILITY_GENERAL",
+  "route": "/night-audit",
+  "url": "https://sextant-miners.vercel.app/d/sextant-night-audit.yaml",
+  "sha256": "19882cafee12b0308ea6fe4435fe6535e8d63390cc29e13ec7132a9e4bffc5b6"
+ },
+ {
+  "registration_id": 6731,
+  "slug": "sextant-market-cap",
+  "intent": "FINANCIAL_DATA_GENERAL",
+  "route": "/market-cap",
+  "url": "https://sextant-miners.vercel.app/d/sextant-market-cap.yaml",
+  "sha256": "2523b4b5137f0d1c60c25cd09c8ddb53c8e23175bd38818fb528a00d54d947af"
+ },
+ {
+  "registration_id": 6733,
+  "slug": "sextant-return-terms",
+  "intent": "RETURN_POLICY_VERIFY_GENERAL",
+  "route": "/return-terms",
+  "url": "https://sextant-miners.vercel.app/d/sextant-return-terms.yaml",
+  "sha256": "74466bae2f167f1ab4371da9042e7591a9568f4512566cfb8be546c22b2ecc68"
+ },
+ {
+  "registration_id": 6970,
+  "slug": "sextant-return-archive",
+  "intent": "RETURN_POLICY_VERIFY_GENERAL",
+  "route": "/return-archive",
+  "url": "https://sextant-miners.vercel.app/d/sextant-return-archive.yaml",
+  "sha256": "8a624b6106d6aba9596d4002c076596b3521f4cc4b5abcd4f0c8aaea4ec4f112"
+ },
+ {
+  "registration_id": 6829,
+  "slug": "sextant-swap-route",
+  "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+  "route": "/swap-route",
+  "url": "https://sextant-miners.vercel.app/d/sextant-swap-route.yaml",
+  "sha256": "d7d165c673c364d11ddaa908c014f483cc0c3490b0f2fb0d6914fc356893a7b8"
+ },
+ {
+  "registration_id": 6851,
+  "slug": "sextant-media-provenance",
+  "intent": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+  "route": "/media-provenance",
+  "url": "https://sextant-miners.vercel.app/d/sextant-media-provenance.yaml",
+  "sha256": "edfc1288e716d5ca9b0a9568c38330265f1e42e1f87a146f4d36c0438c6d8545"
+ },
+ {
+  "registration_id": 7048,
+  "slug": "sextant-filing-count",
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "route": "/filing-count",
+  "url": "https://sextant-miners.vercel.app/d/sextant-filing-count.yaml",
+  "sha256": "295d061be9ae9a7b9ff443524bca8f7baf5e53090eb04a9ca73b680457f61339"
+ }
+]

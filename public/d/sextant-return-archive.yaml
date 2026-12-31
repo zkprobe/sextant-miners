@@ -1,0 +1,90 @@
+version: '1'
+kind: miner
+slug: sextant-return-archive
+protocol: generic
+name: Sextant Return Archive
+description: A retailer's return policy as it stood on a given date, read from the Internet Archive snapshot of the retailer's
+  policy page closest to that date, with the snapshot time and link. Without a date it reads the latest snapshot.
+base_url: https://sextant-miners.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://sextant-miners.vercel.app/
+  repository: https://github.com/zkprobe/sextant-miners
+endpoints:
+- path: /return-archive
+  external_path: /return-archive
+  method: GET
+  description: Returns return_window_days and the conditions in force on the date the question names, with the archived page
+    used.
+  intents:
+  - RETURN_POLICY_VERIFY_GENERAL
+  params:
+    query:
+      required:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or
+          policy text it carries.
+      optional:
+      - name: retailer
+        type: string
+        intents:
+        - '*'
+        description: The retailer, for example Walmart, Zara, Argos or Costco.
+      - name: date
+        type: string
+        intents:
+        - '*'
+        description: Optional date the policy should be read for, as YYYY-MM-DD.
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim, including any data, dates, tables or policy
+        text it carries.
+    retailer:
+      type: string
+      description: The retailer, for example Walmart, Zara, Argos or Costco.
+    date:
+      type: string
+      description: Optional date the policy should be read for, as YYYY-MM-DD.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    sources:
+      type: array
+    as_of:
+      type: string
+    retailer:
+      type: string
+    return_window_days:
+      type: integer
+    conditions:
+      type: array
+    verified:
+      type: boolean
+    snapshot:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verified
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - RETURN_POLICY_VERIFY_GENERAL
