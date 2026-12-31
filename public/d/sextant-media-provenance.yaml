@@ -41,8 +41,6 @@ endpoints:
         description: Public URL of the image or of its Wikimedia Commons file page.
 input_schema:
   type: object
-  required:
-  - question
   properties:
     question:
       type: string
@@ -70,6 +68,23 @@ output_schema:
       type: array
     summary:
       type: string
+intent_mapping:
+  MEDIA_AUTHENTICITY_CHECK_GENERAL:
+    endpoint: /media-provenance
+    input:
+      question:
+        from: question
+      media_url:
+        from: media_url
+    output:
+      verdict:
+        path: verdict
+      confidence:
+        path: confidence
+      evidence:
+        path: evidence
+      summary:
+        path: summary
 semantics:
   signal_mapping:
     label_field: verdict

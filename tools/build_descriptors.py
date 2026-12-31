@@ -30,6 +30,7 @@ MINERS = [
                    ("nights", "integer", "Number of nights, 1 to 30.")],
         "fields": {"hotel": "string", "check_in": "string", "available": "boolean", "price_per_night": "number", "currency": "string"},
         "label": "available",
+        "inputs": {"hotel": "hotel", "check_in": "check_in", "nights": "nights"},
     },
     {
         "registration_id": 6969, "slug": "sextant-night-audit", "route": "/night-audit", "intent": "HOTEL_AVAILABILITY_GENERAL",
@@ -46,6 +47,7 @@ MINERS = [
         "fields": {"hotel": "string", "check_in": "string", "available": "boolean", "price_per_night": "number", "currency": "string",
                    "nights_without_offers": "array"},
         "label": "available",
+        "inputs": {"hotel": "hotel", "check_in": "check_in", "nights": "nights"},
     },
     {
         "registration_id": 6731, "slug": "sextant-market-cap", "route": "/market-cap", "intent": "FINANCIAL_DATA_GENERAL",
@@ -58,6 +60,7 @@ MINERS = [
         "params": [("asset", "string", "Company, ticker, token or market, for example Apple, NVDA, Solana or Ethereum TVL.")],
         "fields": {"asset": "string", "market_cap_usd": "number", "volume_24h_usd": "number", "metrics": "string", "as_of": "string"},
         "label": "metrics",
+        "inputs": {"asset": "asset"},
     },
     {
         "registration_id": 6733, "slug": "sextant-return-terms", "route": "/return-terms", "intent": "RETURN_POLICY_VERIFY_GENERAL",
@@ -70,6 +73,7 @@ MINERS = [
         "params": [("retailer", "string", "The retailer, for example Target, John Lewis, IKEA or Best Buy.")],
         "fields": {"retailer": "string", "return_window_days": "integer", "conditions": "array", "verified": "boolean", "sources": "array"},
         "label": "verified",
+        "inputs": {"retailer": "retailer"},
     },
     {
         "registration_id": 6970, "slug": "sextant-return-archive", "route": "/return-archive", "intent": "RETURN_POLICY_VERIFY_GENERAL",
@@ -83,6 +87,7 @@ MINERS = [
         "fields": {"retailer": "string", "return_window_days": "integer", "conditions": "array", "verified": "boolean", "sources": "array",
                    "snapshot": "string"},
         "label": "verified",
+        "inputs": {"retailer": "retailer"},
     },
     {
         "registration_id": 6829, "slug": "sextant-swap-route", "route": "/swap-route", "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
@@ -94,6 +99,7 @@ MINERS = [
         "params": [("pair", "string", "The swap to route. Only ETH/USDC: sell exactly 1 ETH for USDC on Ethereum.")],
         "fields": {"amount_out": "number", "route": "string", "venues": "array", "block": "number"},
         "label": "route",
+        "inputs": {"pair": "pair"},
     },
     {
         "registration_id": 6851, "slug": "sextant-media-provenance", "route": "/media-provenance", "intent": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
@@ -107,6 +113,7 @@ MINERS = [
         "params": [("media_url", "string", "Public URL of the image or of its Wikimedia Commons file page.")],
         "fields": {"verdict": "string", "confidence": "number", "evidence": "array", "summary": "string"},
         "label": "verdict",
+        "inputs": {"media_url": "media_url"},
     },
     {
         "registration_id": 7048, "slug": "sextant-filing-count", "route": "/filing-count", "intent": "REGULATORY_FILING_MONITOR_GENERAL",
@@ -119,13 +126,28 @@ MINERS = [
                    ("period", "string", "Period to search, for example last 12 months, 2024, Q3 2025 or 2025-01-01 to 2025-06-30.")],
         "fields": {"entity": "string", "filing_count": "integer", "filings": "array", "urls": "array"},
         "label": "filing_count",
+        "inputs": {"entity": "entity", "period": "period"},
     },
 ]
+
+
+INTENT_FIELDS = {
+    "HOTEL_AVAILABILITY_GENERAL": ["hotel", "check_in", "available", "price_per_night", "currency"],
+    "FINANCIAL_DATA_GENERAL": ["asset", "market_cap_usd", "volume_24h_usd", "metrics", "as_of"],
+    "RETURN_POLICY_VERIFY_GENERAL": ["retailer", "return_window_days", "conditions", "verified", "sources"],
+    "OPTIMAL_EXECUTION_ROUTE_GENERAL": ["amount_out"],
+    "MEDIA_AUTHENTICITY_CHECK_GENERAL": ["verdict", "confidence", "evidence", "summary"],
+    "REGULATORY_FILING_MONITOR_GENERAL": ["entity", "filing_count", "filings", "urls"],
+}
 
 
 def descriptor(m):
     params = [{"name": "question", "type": "string", "intents": ["*"], "description": QUESTION}]
     optional = [{"name": n, "type": t, "intents": ["*"], "description": d} for n, t, d in m["params"]]
+    mapping_input = {"question": {"from": "question"}}
+    mapping_input.update({ours: {"from": theirs} for ours, theirs in m["inputs"].items()})
+    mapping = {m["intent"]: {"endpoint": m["route"], "input": mapping_input,
+                             "output": {f: {"path": f} for f in INTENT_FIELDS[m["intent"]]}}}
     props = {"question": {"type": "string", "description": QUESTION}}
     props.update({n: {"type": t, "description": d} for n, t, d in m["params"]})
     out_props = {"answer": {"type": "string"}, "reason": {"type": "string"}, "confidence": {"type": "number"},
@@ -141,8 +163,9 @@ def descriptor(m):
             "intents": [m["intent"]],
             "params": {"query": {"required": params, "optional": optional}},
         }],
-        "input_schema": {"type": "object", "required": ["question"], "properties": props},
+        "input_schema": {"type": "object", "properties": props},
         "output_schema": {"type": "object", "properties": out_props},
+        "intent_mapping": mapping,
         "semantics": {"signal_mapping": {"label_field": m["label"], "reason_field": "reason", "confidence_field": "confidence"},
                       "supported_intents": [m["intent"]]},
     }

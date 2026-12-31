@@ -51,8 +51,6 @@ endpoints:
         description: Number of nights, 1 to 30.
 input_schema:
   type: object
-  required:
-  - question
   properties:
     question:
       type: string
@@ -90,6 +88,29 @@ output_schema:
       type: number
     currency:
       type: string
+intent_mapping:
+  HOTEL_AVAILABILITY_GENERAL:
+    endpoint: /stay-rates
+    input:
+      question:
+        from: question
+      hotel:
+        from: hotel
+      check_in:
+        from: check_in
+      nights:
+        from: nights
+    output:
+      hotel:
+        path: hotel
+      check_in:
+        path: check_in
+      available:
+        path: available
+      price_per_night:
+        path: price_per_night
+      currency:
+        path: currency
 semantics:
   signal_mapping:
     label_field: available

@@ -42,8 +42,6 @@ endpoints:
         description: Company, ticker, token or market, for example Apple, NVDA, Solana or Ethereum TVL.
 input_schema:
   type: object
-  required:
-  - question
   properties:
     question:
       type: string
@@ -73,6 +71,25 @@ output_schema:
       type: number
     metrics:
       type: string
+intent_mapping:
+  FINANCIAL_DATA_GENERAL:
+    endpoint: /market-cap
+    input:
+      question:
+        from: question
+      asset:
+        from: asset
+    output:
+      asset:
+        path: asset
+      market_cap_usd:
+        path: market_cap_usd
+      volume_24h_usd:
+        path: volume_24h_usd
+      metrics:
+        path: metrics
+      as_of:
+        path: as_of
 semantics:
   signal_mapping:
     label_field: metrics

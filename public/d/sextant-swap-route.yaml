@@ -41,8 +41,6 @@ endpoints:
         description: 'The swap to route. Only ETH/USDC: sell exactly 1 ETH for USDC on Ethereum.'
 input_schema:
   type: object
-  required:
-  - question
   properties:
     question:
       type: string
@@ -72,6 +70,17 @@ output_schema:
       type: array
     block:
       type: number
+intent_mapping:
+  OPTIMAL_EXECUTION_ROUTE_GENERAL:
+    endpoint: /swap-route
+    input:
+      question:
+        from: question
+      pair:
+        from: pair
+    output:
+      amount_out:
+        path: amount_out
 semantics:
   signal_mapping:
     label_field: route
