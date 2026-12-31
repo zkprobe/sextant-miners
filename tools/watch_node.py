@@ -2,7 +2,7 @@
 """Print the node's state for every Sextant registration: slug, activation status, validation state and reason.
 
     python3 tools/watch_node.py            one reading
-    python3 tools/watch_node.py --loop     a reading every 5 minutes until every registration is decided
+    python3 tools/watch_node.py --loop     a reading every 5 minutes for 6 hours
 """
 import json
 import sys
@@ -41,11 +41,12 @@ def reading():
 
 
 def main():
+    end = time.time() + 6 * 3600
     while True:
-        rows, done = reading()
+        rows, _ = reading()
         print(time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()))
         print("\n".join(rows), flush=True)
-        if "--loop" not in sys.argv or done:
+        if "--loop" not in sys.argv or time.time() > end:
             return
         time.sleep(300)
 
