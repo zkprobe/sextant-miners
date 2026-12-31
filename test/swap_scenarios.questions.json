@@ -1,0 +1,2502 @@
+[
+  {
+    "id": "wbtc-usdt-arb-quotes",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 WBTC for USDT on Arbitrum. Uniswap V3 quotes 64,812.40 USDT, Camelot quotes 64,790.15 USDT and SushiSwap quotes 64,701.00 USDT. Which route is optimal and how much USDT is received?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 64812.4,
+    "expect_unit": "USDT",
+    "expect": "highest quote wins"
+  },
+  {
+    "id": "usdc-dai-fee-wording",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Convert 10,000 USDC to DAI on Ethereum. Curve 3pool gives 9,998.20 DAI with a 1 bps fee already included; Uniswap V3 quotes 9,997.10 DAI; Balancer returns 10,001.00 DAI before a 4 bps fee. Determine the best route and the DAI received.",
+    "expect_route": "Curve",
+    "expect_amount": 9998.2,
+    "expect_unit": "DAI",
+    "expect": "Balancer 10001*(1-0.0004)=9997.00, Curve 9998.20 included, Uniswap 9997.10"
+  },
+  {
+    "id": "eth-dai-gas-gwei",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 10 ETH for DAI on mainnet. Uniswap V3 returns 34,120 DAI using 160,000 gas; Curve returns 34,135 DAI using 290,000 gas. Gas price is 30 gwei and ETH is $3,410. Which route nets more DAI after gas and how much?",
+    "expect_route": "Curve",
+    "expect_amount": 34105.33,
+    "expect_unit": "DAI",
+    "expect": "Uni 34120-16.368=34103.63, Curve 34135-29.667=34105.33"
+  },
+  {
+    "id": "sol-usdc-solana",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 100 SOL to USDC on Solana. Jupiter quotes 14,523.80 USDC, Raydium quotes 14,530.00 USDC before a 0.25% fee and Orca quotes 14,511.25 USDC. Which venue is best and how much USDC do you get?",
+    "expect_route": "Jupiter",
+    "expect_amount": 14523.8,
+    "expect_unit": "USDC",
+    "expect": "Raydium 14530*0.9975=14493.68"
+  },
+  {
+    "id": "base-net-gas-usd",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Base, sell 0.5 ETH for USDC. Aerodrome returns 1,702.35 USDC and Uniswap V3 returns 1,703.10 USDC. Gas is $0.02 on Aerodrome and $0.03 on Uniswap V3. What is the optimal route and the amount received after gas?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 1703.07,
+    "expect_unit": "USDC",
+    "expect": "Uni 1703.07 net, Aerodrome 1702.33 net"
+  },
+  {
+    "id": "polygon-gas-pol",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 2 ETH for USDC on Polygon. QuickSwap quotes 6,790.40 USDC with gas of 0.05 POL; Uniswap V3 quotes 6,791.00 USDC with gas of 0.9 POL. POL trades at $0.50. Which route returns the most USDC net of gas?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 6790.55,
+    "expect_unit": "USDC",
+    "expect": "Quick 6790.375, Uni 6790.55"
+  },
+  {
+    "id": "size-250-per-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For a 250 ETH sell order into USDC, Uniswap V3 offers an average execution price of 3,371.20 USDC per ETH and Curve offers 3,368.90 USDC per ETH. CoW Protocol fills the whole order for 842,950 USDC. Which route is optimal and how much USDC is received?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 842950,
+    "expect_unit": "USDC",
+    "expect": "Uni 842800, Curve 842225, CoW 842950"
+  },
+  {
+    "id": "split-vs-single",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route A sells all 10 ETH on Uniswap V3 for 33,980 USDC. Route B splits the order 60% to Uniswap V3 at 3,401 USDC per ETH and 40% to Curve at 3,399 USDC per ETH. Which route is optimal and how much USDC does it return?",
+    "expect_route": "Route B",
+    "expect_amount": 34002,
+    "expect_unit": "USDC",
+    "expect": "B = 6*3401 + 4*3399 = 34002"
+  },
+  {
+    "id": "split-three-each-fee",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compute the output of splitting 1 ETH across three venues: 50% through Uniswap V3 at 3,400 USDC per ETH, 30% through Curve at 3,398 USDC per ETH and 20% through Balancer at 3,405 USDC per ETH, each with a 0.05% fee. How much USDC is received?",
+    "expect_route": "split",
+    "expect_amount": 3398.7,
+    "expect_unit": "USDC",
+    "expect": "(1700+1019.4+681)*0.9995=3398.70"
+  },
+  {
+    "id": "multihop-vs-direct",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compare two routes for selling 1 ETH. The direct ETH/USDC pool returns 3,395.00 USDC. The multi-hop route ETH -> WBTC -> USDC gets 0.0525 WBTC per ETH on the first hop and 64,800 USDC per WBTC on the second hop. Which route is optimal and how much USDC is received?",
+    "expect_route": "WBTC",
+    "expect_amount": 3402.0,
+    "expect_unit": "USDC",
+    "expect": "0.0525*64800=3402"
+  },
+  {
+    "id": "multihop-hop-fees",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Path 1: ETH -> USDC directly on Uniswap V3 at 3,400 USDC per ETH with a 0.3% fee. Path 2: ETH -> WBTC at 0.0523 WBTC per ETH with a 0.05% fee, then WBTC -> USDC at 65,100 USDC per WBTC with a 0.05% fee. Determine the optimal path for 1 ETH and the USDC received.",
+    "expect_route": "Path 2",
+    "expect_amount": 3401.33,
+    "expect_unit": "USDC",
+    "expect": "P1 3389.80, P2 0.0523*0.9995*65100*0.9995=3401.33"
+  },
+  {
+    "id": "cp-wbtc-usdt",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A constant-product pool holds 400 WBTC and 26,000,000 USDT with a 0.3% fee. How much USDT do you receive for selling 2 WBTC?",
+    "expect_route": "pool",
+    "expect_amount": 128967.1,
+    "expect_unit": "USDT",
+    "expect": "1.994*26e6/401.994=128967.10"
+  },
+  {
+    "id": "cp-two-pools-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Pool X has reserves of 2,000 ETH and 6,800,000 DAI (0.3% fee). Pool Y has reserves of 5,000 ETH and 17,000,000 DAI (0.05% fee). Which pool gives more DAI for selling 50 ETH and how much?",
+    "expect_route": "Pool Y",
+    "expect_amount": 168233.51,
+    "expect_unit": "DAI",
+    "expect": "Y 168233.51, X 165368.20"
+  },
+  {
+    "id": "aggregator-vs-direct-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "An aggregator quotes 3,402.10 USDC for 1 ETH with 210,000 gas, while the direct Uniswap V3 pool quotes 3,400.50 USDC with 120,000 gas. Gas is 15 gwei and ETH is $3,400. Which route is optimal after gas and what is the net USDC?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3394.38,
+    "expect_unit": "USDC",
+    "expect": "agg 3402.10-10.71=3391.39, direct 3400.50-6.12=3394.38"
+  },
+  {
+    "id": "mev-pct",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 5 ETH for USDC: the public Uniswap V3 route quotes 17,010 USDC but carries an expected MEV sandwich loss of 0.2%, while CoW Protocol quotes 16,985 USDC with no MEV exposure. Which route is optimal after MEV risk and how much USDC is expected?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 16985,
+    "expect_unit": "USDC",
+    "expect": "Uni 17010*0.998=16975.98"
+  },
+  {
+    "id": "mev-usd",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route 1 (public mempool via 1inch) returns 3,404.00 USDC with an expected MEV cost of $6.50. Route 2 (Flashbots Protect via Uniswap V3) returns 3,399.80 USDC with no MEV cost. For 1 ETH, which is better and what is the expected output?",
+    "expect_route": "Route 2",
+    "expect_amount": 3399.8,
+    "expect_unit": "USDC",
+    "expect": "R1 3397.50, R2 3399.80"
+  },
+  {
+    "id": "failed-tx-risk",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Option A quotes 3,405 USDC for 1 ETH with a 10% chance of the transaction failing and each failure wastes $12 of gas. Option B quotes 3,403 USDC and never fails. Gas for a successful swap is $4 on both. Which option has the higher expected net output?",
+    "expect_route": "Option A",
+    "expect_amount": 3399.8,
+    "expect_unit": "USDC",
+    "expect": "A 3405-4-1.2=3399.80, B 3403-4=3399"
+  },
+  {
+    "id": "min-received-lines",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Given the quotes below for selling 1 ETH, find the best route and its minimum received at a 0.5% slippage tolerance.\nUniswap V3: 3,410.00 USDC\nSushiSwap: 3,402.50 USDC\nCurve: 3,407.80 USDC",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3392.95,
+    "expect_unit": "USDC",
+    "expect": "3410*0.995"
+  },
+  {
+    "id": "impact-250",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 250 ETH for USDC. The mid price is 3,400 USDC per ETH. Uniswap V3 has 0.85% price impact for this size and a 0.05% fee; Curve has 0.60% price impact and a 0.04% fee; Balancer has 1.10% price impact and a 0.02% fee. Which venue is optimal and how much USDC is received?",
+    "expect_route": "Curve",
+    "expect_amount": 844562.04,
+    "expect_unit": "USDC",
+    "expect": "Curve 850000*0.9996*0.994"
+  },
+  {
+    "id": "json-routes-usdt",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Given the quotes below, which route is optimal for selling 1 WBTC and how much USDT is received after gas? {\"routes\":[{\"name\":\"Uniswap V3\",\"amount_out\":64950.25,\"gas_usd\":7.10},{\"name\":\"Curve tricrypto\",\"amount_out\":64958.40,\"gas_usd\":14.80},{\"name\":\"1inch\",\"amount_out\":64955.00,\"gas_usd\":9.00}]}",
+    "expect_route": "1inch",
+    "expect_amount": 64946.0,
+    "expect_unit": "USDT",
+    "expect": "nets 64943.15, 64943.60, 64946.00"
+  },
+  {
+    "id": "table-bps",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Determine the best venue for selling 10 ETH for USDC.\n| Venue | Quote (USDC) | Fee (bps) | Gas (USD) |\n|---|---|---|---|\n| Uniswap V3 | 34,050 | 5 | 6.00 |\n| SushiSwap | 34,100 | 30 | 5.00 |\n| Curve | 34,060 | 4 | 11.00 |",
+    "expect_route": "Curve",
+    "expect_amount": 34035.38,
+    "expect_unit": "USDC",
+    "expect": "Uni 34026.98, Sushi 33992.70, Curve 34035.38"
+  },
+  {
+    "id": "arbitrum-rates-both-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Arbitrum, Camelot offers 3,398.40 USDC per ETH and Uniswap V3 offers 3,399.10 USDC per ETH; both charge about $0.15 in gas. How much USDC do you receive for selling 3 ETH on the best route?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 10197.3,
+    "expect_unit": "USDC",
+    "expect": "Uni 3*3399.10=10197.30 (net 10197.15)"
+  },
+  {
+    "id": "usdc-to-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 10,000 USDC for ETH. Uniswap V3 quotes 2.9412 ETH and Curve quotes 2.9398 ETH. Which route gives more ETH?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 2.9412,
+    "expect_unit": "ETH",
+    "expect": "higher ETH quote"
+  },
+  {
+    "id": "compute-net-single",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compute the net USDC for selling 1 ETH via 1inch: the quote is 3,415.20 USDC, the swap uses 185,000 gas at 22 gwei and ETH costs $3,415.",
+    "expect_route": "1inch",
+    "expect_amount": 3401.3,
+    "expect_unit": "USDC",
+    "expect": "3415.20-185000*22e-9*3415=3401.30"
+  },
+  {
+    "id": "hop-outputs",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 2 ETH: hop 1 swaps ETH to WBTC on Uniswap V3 and returns 0.10480 WBTC; hop 2 swaps that WBTC to USDC on Curve and returns 6,812.00 USDC. The direct ETH/USDC route on SushiSwap returns 6,805.50 USDC. Which route is optimal and how much USDC is received?",
+    "expect_route": "WBTC",
+    "expect_amount": 6812.0,
+    "expect_unit": "USDC",
+    "expect": "multi-hop 6812 vs 6805.50"
+  },
+  {
+    "id": "split-amounts",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Determine the output for selling 10 ETH when 7 ETH go through Uniswap V3 at 3,402 USDC per ETH and 3 ETH go through SushiSwap at 3,396 USDC per ETH, compared with selling all 10 ETH on Curve for 33,990 USDC.",
+    "expect_route": "split",
+    "expect_amount": 34002,
+    "expect_unit": "USDC",
+    "expect": "7*3402+3*3396=34002"
+  },
+  {
+    "id": "half-eth-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 0.5 ETH to DAI. Uniswap V2 gives 1,698.20 DAI before its 0.3% fee. Uniswap V3 gives 1,697.40 DAI with fees already deducted. Which route is optimal and how much DAI is received?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 1697.4,
+    "expect_unit": "DAI",
+    "expect": "V2 1698.2*0.997=1693.11"
+  },
+  {
+    "id": "base-gas-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Base, swapping 1 ETH for USDC: Aerodrome returns 3,388.20 USDC with a gas cost of 0.00002 ETH and BaseSwap returns 3,388.90 USDC with a gas cost of 0.00030 ETH. ETH is priced at $3,390. Which route is best after gas and what is the net?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 3388.13,
+    "expect_unit": "USDC",
+    "expect": "Aero 3388.13, BaseSwap 3387.88"
+  },
+  {
+    "id": "json-raw-arbitrum",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Arbitrum quote responses for selling 1 ETH: [{\"source\":\"Uniswap V3\",\"amountOut\":\"3401250000\"},{\"source\":\"Camelot\",\"amountOut\":\"3402010000\"},{\"source\":\"SushiSwap\",\"amountOut\":\"3399980000\"}]. Which source is best and what is amountOut in USDC base units?",
+    "expect_route": "Camelot",
+    "expect_amount": 3402.01,
+    "expect_unit": "USDC",
+    "expect": "Camelot 3402010000"
+  },
+  {
+    "id": "wbtc-usdt-gas-units",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 WBTC for USDT on Ethereum. Route A via Uniswap V3 returns 65,020 USDT and uses 150,000 gas; Route B via Curve returns 65,045 USDT and uses 330,000 gas. Gas is 40 gwei and ETH is $3,500. Which route is optimal after gas and how much USDT is netted?",
+    "expect_route": "Route A",
+    "expect_amount": 64999.0,
+    "expect_unit": "USDT",
+    "expect": "A 65020-21=64999, B 65045-46.2=64998.8"
+  },
+  {
+    "id": "cp-split-two-pools",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Two constant-product pools trade ETH/USDC with no fees: Pool 1 holds 1,000 ETH and 3,400,000 USDC, Pool 2 holds 1,000 ETH and 3,400,000 USDC. Is it better to sell 20 ETH in Pool 1 alone or split it 50/50 between Pool 1 and Pool 2 and how much USDC does the better route return?",
+    "expect_route": "split",
+    "expect_amount": 67326.73,
+    "expect_unit": "USDC",
+    "expect": "single 66666.67, split 2*10*3.4e6/1010=67326.73"
+  },
+  {
+    "id": "tab-table-gas-units",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Given the quotes below, determine which route is optimal for 1 ETH and how much USDC is received after gas.\nRoute\tOutput USDC\tGas units\nUniswap V3 0.05%\t3,401.80\t130000\nUniswap V3 0.3%\t3,403.10\t130000\nCurve\t3,404.00\t260000\nGas price: 18 gwei. ETH price: $3,400.",
+    "expect_route": "0.3%",
+    "expect_amount": 3395.14,
+    "expect_unit": "USDC",
+    "expect": "nets 3393.84, 3395.14, 3388.09"
+  },
+  {
+    "id": "fixed-fee-included",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "1inch returns 3,406.00 USDC for 1 ETH and charges no extra fee; Matcha returns 3,409.00 USDC but adds a fixed 2.50 USDC fee; CoW Protocol returns 3,407.20 USDC with fees already included. Which is optimal and how much USDC is received?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 3407.2,
+    "expect_unit": "USDC",
+    "expect": "Matcha 3406.50, CoW 3407.20, 1inch 3406"
+  },
+  {
+    "id": "sol-priority-fee",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 50 SOL for USDC on Solana. Jupiter returns 7,251.30 USDC with a priority fee of 0.0005 SOL. Raydium returns 7,252.00 USDC with a priority fee of 0.006 SOL. SOL is $145. Which route nets more USDC?",
+    "expect_route": "Jupiter",
+    "expect_amount": 7251.23,
+    "expect_unit": "USDC",
+    "expect": "Jup 7251.2275, Ray 7251.13"
+  },
+  {
+    "id": "optimism-gross-with-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Optimism, Velodrome quotes 3,396.75 USDC for 1 ETH and Uniswap V3 quotes 3,397.05 USDC. Velodrome gas is $0.04 and Uniswap V3 gas is $0.06. Which route is optimal and how much USDC is received?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3397.05,
+    "expect_unit": "USDC",
+    "expect": "Uni net 3396.99 beats Velodrome 3396.71; receives 3397.05"
+  },
+  {
+    "id": "implicit-route-gas-300k",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The quoted route returns 3,398.75 USDC for 1 ETH with a network fee of 300,000 gas at 10 gwei, ETH at $3,400. What is the net amount_out in USDC base units?",
+    "expect_route": "",
+    "expect_amount": 3388.55,
+    "expect_unit": "USDC",
+    "expect": "3398.75-10.20=3388.55, never 300"
+  },
+  {
+    "id": "pool-price-fee-impact",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compute amount_out for 1 ETH on SushiSwap where the pool price is 3,400 USDC per ETH, the fee is 0.3% and price impact is 0.12%.",
+    "expect_route": "SushiSwap",
+    "expect_amount": 3385.73,
+    "expect_unit": "USDC",
+    "expect": "3400*0.997*0.9988"
+  },
+  {
+    "id": "cp-xy-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A Uniswap V2 ETH/DAI pool has x = 800 ETH and y = 2,720,000 DAI with a 0.3% fee. How much DAI does selling 5 ETH return?",
+    "expect_route": "Uniswap V2",
+    "expect_amount": 16844.04,
+    "expect_unit": "DAI",
+    "expect": "4.985*2.72e6/804.985"
+  },
+  {
+    "id": "direct-agg-rfq-labels",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 25 ETH for USDC.\nDirect pool: 84,900 USDC.\nAggregator: 85,010 USDC minus a 0.1% aggregator fee.\nRFQ market maker: 84,975 USDC firm.\nWhich is best and how much is received?",
+    "expect_route": "RFQ",
+    "expect_amount": 84975,
+    "expect_unit": "USDC",
+    "expect": "agg 84924.99"
+  },
+  {
+    "id": "wbtc-via-weth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 1 WBTC for USDC: the direct WBTC/USDC pool quotes 64,500 USDC. Routing WBTC -> WETH -> USDC gives 19.20 WETH per WBTC and 3,370 USDC per WETH. Which path is optimal and how much USDC is received?",
+    "expect_route": "WETH",
+    "expect_amount": 64704,
+    "expect_unit": "USDC",
+    "expect": "19.2*3370=64704"
+  },
+  {
+    "id": "polygon-usdc-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Polygon, swap 5,000 USDC to DAI: Curve returns 4,999.10 DAI and gas costs $0.01; Uniswap V3 returns 4,998.40 DAI and gas costs $0.02; QuickSwap returns 4,996.00 DAI and gas costs $0.01. Which route is optimal and how much DAI is received?",
+    "expect_route": "Curve",
+    "expect_amount": 4999.1,
+    "expect_unit": "DAI",
+    "expect": "Curve highest net and gross"
+  },
+  {
+    "id": "split-leg-outputs",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route C splits 1 ETH as 50% Uniswap V3, 30% Curve and 20% Balancer, returning 1,701.00, 1,020.30 and 680.20 USDC on those legs. Route D sends everything to Uniswap V3 for 3,399.00 USDC. Which route is optimal and what is the total received?",
+    "expect_route": "Route C",
+    "expect_amount": 3401.5,
+    "expect_unit": "USDC",
+    "expect": "C 3401.50 vs D 3399"
+  },
+  {
+    "id": "mev-pct-gas-10eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compute the expected output of selling 10 ETH for USDC through Uniswap V3 at an execution price of 3,402.10 USDC per ETH, with a 0.08% expected sandwich loss and 180,000 gas at 25 gwei, ETH at $3,400. Give the net USDC.",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 33978.48,
+    "expect_unit": "USDC",
+    "expect": "34021*0.9992-15.30"
+  },
+  {
+    "id": "bps-min-usdt-arb",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 3 ETH for USDT on Arbitrum through either Uniswap V3 at 3,401.00 USDT per ETH with a 5 bps fee or Camelot at 3,404.00 USDT per ETH with a 30 bps fee. Using a 50 bps slippage tolerance, which route is optimal and what is the minimum USDT received?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 10146.91,
+    "expect_unit": "USDT",
+    "expect": "Uni 10197.90 *0.995"
+  },
+  {
+    "id": "json-fee-bps-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "{\"amount_in\":\"1 ETH\",\"quotes\":[{\"venue\":\"Uniswap V3\",\"out\":3405.2,\"fee_bps\":5,\"gas_usd\":3.1},{\"venue\":\"Balancer\",\"out\":3407.9,\"fee_bps\":10,\"gas_usd\":4.0}]} Which venue is optimal net of fees and gas and how much USDC is received?",
+    "expect_route": "Balancer",
+    "expect_amount": 3400.49,
+    "expect_unit": "USDC",
+    "expect": "Uni 3400.40, Bal 3400.49"
+  },
+  {
+    "id": "bullets-gas-k",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Given the quotes below, which route is optimal after gas for selling 1 ETH?\n- Route 1 (Uniswap V2): 3,390 USDC, 110k gas\n- Route 2 (Uniswap V3): 3,396 USDC, 140k gas\n- Route 3 (Curve): 3,397 USDC, 300k gas\nGas is 20 gwei, ETH $3,400.",
+    "expect_route": "Route 2",
+    "expect_amount": 3386.48,
+    "expect_unit": "USDC",
+    "expect": "nets 3382.52, 3386.48, 3376.60"
+  },
+  {
+    "id": "dai-rate-fee",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Determine how much DAI 0.5 ETH buys on Uniswap V3 at a quoted rate of 3,405.60 DAI per ETH after a 0.3% fee.",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 1697.69,
+    "expect_unit": "DAI",
+    "expect": "1702.8*0.997"
+  },
+  {
+    "id": "live-imperative",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Determine the optimal execution route for selling 1 ETH into USDC on Ethereum mainnet right now and the amount received.",
+    "expect_route": null,
+    "expect_amount": null,
+    "expect_unit": "USDC",
+    "expect": "live path, no scope note"
+  },
+  {
+    "id": "no-data-solana",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which DEX on Solana gives the best price for SOL to USDC right now?",
+    "expect_route": "Jupiter",
+    "expect_amount": 0,
+    "expect_unit": "USDC",
+    "expect": "routing question without figures: Jupiter on Solana, amount_out 0, no scope note",
+    "expect_answer_lacks": [
+      "This miner"
+    ]
+  },
+  {
+    "id": "r2-book-x-coinbase",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 3 ETH for USDC on Coinbase. The order book bids are: 1,640 x 2 ETH, 1,638 x 5 ETH, 1,635 x 10 ETH. How much USDC do you receive?",
+    "expect_route": "Coinbase",
+    "expect_amount": 4918,
+    "expect_unit": "USDC",
+    "expect": "walk the bids: 2 x 1640 + 1 x 1638 = 4918"
+  },
+  {
+    "id": "r2-book-kraken-vs-uni",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Kraken bids: 1,641.20 (1.5 ETH), 1,640.80 (2 ETH), 1,639.90 (4 ETH), with a 0.26% taker fee. Uniswap V3 quotes 4,920.50 USDC for 3 ETH. Which venue is optimal for selling 3 ETH and how much USDC does it return?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 4920.5,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1.5x1641.20 + 1.5x1640.80 = 4923.00, less 0.26% = 4910.20; Uniswap 4920.50 wins"
+  },
+  {
+    "id": "r2-book-at-binance-usdt",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Binance ETH/USDT order book, bids: 2 ETH @ 3,400, 3 ETH @ 3,398, 5 ETH @ 3,395. Selling 6 ETH with a 0.1% taker fee, how much USDT do you get?",
+    "expect_route": "Binance",
+    "expect_amount": 20368.611,
+    "expect_unit": "USDT",
+    "expect": "6800 + 10194 + 3395 = 20389, less 0.1% = 20368.611"
+  },
+  {
+    "id": "r2-book-table-okx",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "OKX bid ladder for ETH/USDC:\nPrice | Size (ETH)\n3,402 | 0.8\n3,401 | 1.2\n3,399 | 3\nHow much USDC does a market sell of 2.5 ETH return?",
+    "expect_route": "OKX",
+    "expect_amount": 8502.3,
+    "expect_unit": "USDC",
+    "expect": "0.8x3402 + 1.2x3401 + 0.5x3399 = 8502.30"
+  },
+  {
+    "id": "r2-book-vs-dex-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 5 ETH: the Coinbase bid ladder is 3,401 for 2 ETH, 3,399 for 2 ETH and 3,396 for 4 ETH, with a 0.05% taker fee. Uniswap V3 returns 16,985 USDC and costs $6 of gas. Which route is optimal?",
+    "expect_route": "Coinbase",
+    "expect_amount": 16987.502,
+    "expect_unit": "USDC",
+    "expect": "Coinbase 6802 + 6798 + 3396 = 16996 less 0.05% = 16987.50; Uniswap 16985 - 6 = 16979"
+  },
+  {
+    "id": "r2-book-asks-and-bids",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The Bitstamp ETH/USDC book shows asks of 3,402 x 2 ETH and 3,404 x 3 ETH, and bids of 3,398 x 1 ETH and 3,396 x 4 ETH. What do you receive for market selling 2 ETH?",
+    "expect_route": "Bitstamp",
+    "expect_amount": 6794,
+    "expect_unit": "USDC",
+    "expect": "a sell walks the bids, not the asks: 3398 + 3396 = 6794"
+  },
+  {
+    "id": "r2-cex-kraken-withdrawal",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compare selling 2 ETH: Coinbase at 1,640.50 USDC per ETH with a 0.6% taker fee, Kraken at 1,639.80 USDC per ETH with a 0.26% taker fee and a 5 USDC withdrawal fee, and Uniswap V3 at 3,276.40 USDC with $3 of gas. Which venue gives the most USDC after all fees?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3273.4,
+    "expect_unit": "USDC",
+    "expect": "Coinbase 3281 x 0.994 = 3261.31; Kraken 3279.60 x 0.9974 - 5 = 3266.07; Uniswap 3276.40 - 3 = 3273.40"
+  },
+  {
+    "id": "r2-cex-binance-usdt",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Binance offers 3,412 USDT per ETH with a 0.1% taker fee and a 1 USDT withdrawal fee; Curve offers 3,405 USDT per ETH with no fee and $4 of gas. For 1 ETH, which is optimal and how much USDT do you receive?",
+    "expect_route": "Binance",
+    "expect_amount": 3407.588,
+    "expect_unit": "USDT",
+    "expect": "Binance 3412 x 0.999 - 1 = 3407.588; Curve 3405 - 4 = 3401"
+  },
+  {
+    "id": "r2-cex-bid-ask-taker",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 2 ETH for USDC. Kraken shows a bid of 3,398.50 and an ask of 3,401.50 with a 0.16% maker fee and a 0.26% taker fee. Uniswap V3 returns 6,790.10 USDC after gas. Which is better for a market sell?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 6790.1,
+    "expect_unit": "USDC",
+    "expect": "a market sell hits the bid and pays the taker fee: 6797 x 0.9974 = 6779.33 < 6790.10"
+  },
+  {
+    "id": "r2-cex-mid-spread-loses",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Coinbase lists a mid price of 3,400 USDC per ETH with a 0.10% bid-ask spread and a 0.40% taker fee. Balancer returns 3,385.20 USDC for 1 ETH. Which route returns more USDC for selling 1 ETH?",
+    "expect_route": "Balancer",
+    "expect_amount": 3385.2,
+    "expect_unit": "USDC",
+    "expect": "Coinbase bid 3400 x (1 - 0.0005) = 3398.30, less 0.40% = 3384.71 < 3385.20"
+  },
+  {
+    "id": "r2-cex-mid-spread-wins",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH. Coinbase shows a mid price of 3,400 USDC with a 0.10% spread and a 0.10% taker fee, while Curve returns 3,390 USDC. Which venue is optimal and what does it return?",
+    "expect_route": "Coinbase",
+    "expect_amount": 3394.9017,
+    "expect_unit": "USDC",
+    "expect": "selling at the bid is half the spread below mid: 3400 x 0.9995 x 0.999 = 3394.90"
+  },
+  {
+    "id": "r2-cex-eth-deposit-fee",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 1 ETH on Kraken at 3,410 USDC with a 0.26% fee costs a 0.001 ETH deposit fee, while 1inch returns 3,404.80 USDC with $2.50 of gas. Which is optimal?",
+    "expect_route": "1inch",
+    "expect_amount": 3402.3,
+    "expect_unit": "USDC",
+    "expect": "Kraken 3410 x 0.9974 - 0.001 ETH (about 3.41) = 3397.73; 1inch 3402.30"
+  },
+  {
+    "id": "r2-cex-fees-listed",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Where should I sell 10 ETH for USDC? Binance pays 3,401 per ETH, Kraken 3,403 per ETH and Coinbase 3,405 per ETH. Taker fees are 0.10% on Binance, 0.26% on Kraken and 0.60% on Coinbase.",
+    "expect_route": "Binance",
+    "expect_amount": 33975.99,
+    "expect_unit": "USDC",
+    "expect": "Binance 34010 x 0.999 = 33975.99; Kraken 34030 x 0.9974 = 33941.52; Coinbase 34050 x 0.994 = 33845.70"
+  },
+  {
+    "id": "r2-cex-taker-plus-spread",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Kraken quotes 3,404 USDC per ETH but charges a 0.26% taker fee plus a 0.1% spread; Uniswap V3 returns 3,396.80 USDC net of gas. Which is optimal for 1 ETH?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3396.8,
+    "expect_unit": "USDC",
+    "expect": "both Kraken costs apply: 3404 x 0.9974 x 0.999 = 3391.75 < 3396.80"
+  },
+  {
+    "id": "r2-bridge-across-eth-fee",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route A sells 1 ETH on Ethereum mainnet via Uniswap V3 for 3,401.20 USDC with $5.10 of gas. Route B bridges 1 ETH to Arbitrum through Across for a 0.0008 ETH bridge fee, sells it on Camelot for 3,404.50 USDC and pays $0.20 of gas. Which route is optimal after all costs and what is its net output?",
+    "expect_route": "Route B",
+    "expect_amount": 3401.578,
+    "expect_unit": "USDC",
+    "expect": "B 3404.50 - 0.0008 ETH (2.72) - 0.20 = 3401.58; A 3401.20 - 5.10 = 3396.10"
+  },
+  {
+    "id": "r2-bridge-stargate-pct",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 10 ETH for USDC. Option 1: Uniswap V3 on mainnet returns 34,010 USDC and gas costs $12. Option 2: sell on Arbitrum through Uniswap V3 for 34,060 USDC with $0.30 of gas, then bridge the USDC back to mainnet with Stargate for a 0.06% bridge fee. Which option is optimal net of costs?",
+    "expect_route": "Option 2",
+    "expect_amount": 34039.264,
+    "expect_unit": "USDC",
+    "expect": "Option 2 34060 x 0.9994 - 0.30 = 34039.26; Option 1 33998"
+  },
+  {
+    "id": "r2-bridge-fixed-costs",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 2 ETH: on Base, Aerodrome returns 6,812.40 USDC, but bridging the ETH from mainnet costs $1.80 and bridging the USDC back costs 1.20 USDC. On mainnet, Curve returns 6,806.90 USDC with $3.50 of gas. Which is optimal?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 6809.4,
+    "expect_unit": "USDC",
+    "expect": "Aerodrome 6812.40 - 1.80 - 1.20 = 6809.40; Curve 6806.90 - 3.50 = 6803.40"
+  },
+  {
+    "id": "r2-bridge-across-short",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Bridge 1 ETH from Ethereum to Arbitrum with Across (fee 0.0005 ETH) and sell on Camelot for 3,410 USDC, or sell on mainnet Uniswap V3 for 3,405 USDC with $4 gas. Which is better?",
+    "expect_route": "Camelot",
+    "expect_amount": 3408.296,
+    "expect_unit": "USDC",
+    "expect": "Camelot 3410 - 0.0005 ETH (1.70) = 3408.30; Uniswap 3401"
+  },
+  {
+    "id": "r2-bridge-wbtc-stargate",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 1 WBTC for USDC: on mainnet, Curve returns 64,950 USDC with $9 of gas. Alternatively, bridge the WBTC to Arbitrum with Stargate for a 0.05% fee and sell it on Uniswap V3 there for 65,010 USDC with $0.40 of gas. Which is optimal?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 64977.095,
+    "expect_unit": "USDC",
+    "expect": "Arbitrum 65010 x 0.9995 - 0.40 = 64977.10; Curve 64941"
+  },
+  {
+    "id": "r2-limit-floor",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH with a limit price of 3,380 USDC. Uniswap V3 quotes 3,395.20 USDC and SushiSwap quotes 3,378.90 USDC. Which route is optimal and does it meet the limit?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3395.2,
+    "expect_unit": "USDC",
+    "expect": "limit is a floor, not a route; SushiSwap is below it"
+  },
+  {
+    "id": "r2-deadline-unix",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A swap of 1 ETH to USDC must settle before deadline 1767225600. Uniswap V3 quotes 3,402.15 USDC and Curve quotes 3,401.80 USDC. Which route is optimal?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3402.15,
+    "expect_unit": "USDC",
+    "expect": "the unix deadline is not a quote"
+  },
+  {
+    "id": "r2-limit-per-eth-10",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I want to sell 10 ETH for USDC but only at or above a limit of 3,390 USDC per ETH, with a deadline of 20 minutes. 1inch returns 33,915 USDC, Curve returns 33,880 USDC and Balancer returns 33,940 USDC. Which route meets the limit and is optimal?",
+    "expect_route": "Balancer",
+    "expect_amount": 33940,
+    "expect_unit": "USDC",
+    "expect": "floor 33,900 total; Curve is below it; Balancer best"
+  },
+  {
+    "id": "r2-limit-order-vs-market",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Option A is a limit order on UniswapX at 3,450 USDC per ETH for 2 ETH; option B is a market sell on Uniswap V3 that returns 6,880 USDC now. If the limit order fills, which option returns more and how much?",
+    "expect_route": "Option A",
+    "expect_amount": 6900,
+    "expect_unit": "USDC",
+    "expect": "2 x 3450 = 6900 > 6880"
+  },
+  {
+    "id": "r2-deadline-expiry-date",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Quotes expire in 30 seconds and the order deadline is 2025-12-31 18:00 UTC. For 1 ETH, CoW Protocol quotes 3,399.40 USDC and 0x quotes 3,399.95 USDC. Which is optimal?",
+    "expect_route": "0x",
+    "expect_amount": 3399.95,
+    "expect_unit": "USDC",
+    "expect": "dates and times are not amounts"
+  },
+  {
+    "id": "r2-twap-rates",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A TWAP sells 10 ETH in 4 equal slices over 2 hours. The slices fill at 3,401, 3,399, 3,404 and 3,398 USDC per ETH. A single market order on Uniswap V3 returns 33,960 USDC. Which is better and how much does the TWAP return?",
+    "expect_route": "TWAP",
+    "expect_amount": 34005,
+    "expect_unit": "USDC",
+    "expect": "2.5 x (3401 + 3399 + 3404 + 3398) = 34005"
+  },
+  {
+    "id": "r2-twap-clips-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Split the 6 ETH sale into three equal clips of 2 ETH over 30 minutes on Uniswap V3: the clips are expected to return 6,804, 6,800 and 6,796 USDC, and gas is $3 per clip. Alternatively, one 6 ETH swap on 1inch returns 20,385 USDC with $4 of gas. Which is optimal net of gas?",
+    "expect_route": "TWAP",
+    "expect_amount": 20391,
+    "expect_unit": "USDC",
+    "expect": "20400 - 3 x 3 = 20391; 1inch 20381"
+  },
+  {
+    "id": "r2-twap-average",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Executing 50 ETH as a TWAP over 5 hours gives an average price of 3,392.40 USDC per ETH, while a single block trade through 1inch returns 169,450 USDC. Which execution returns more USDC?",
+    "expect_route": "TWAP",
+    "expect_amount": 169620,
+    "expect_unit": "USDC",
+    "expect": "50 x 3392.40 = 169620 > 169450"
+  },
+  {
+    "id": "r2-twap-hourly-totals",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Over the next 4 hours, a TWAP sells 2 ETH per hour on CoW Protocol, with expected fills of 6,801.00, 6,798.60, 6,803.20 and 6,797.40 USDC. Selling all 8 ETH at once on Uniswap V3 returns 27,160 USDC. Which plan is optimal?",
+    "expect_route": "TWAP",
+    "expect_amount": 27200.2,
+    "expect_unit": "USDC",
+    "expect": "sum of fills 27200.20 > 27160; 2 ETH per hour is a slice size, the order is 8 ETH"
+  },
+  {
+    "id": "r2-expected-vs-min",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For selling 1 ETH, CoW Protocol shows an expected output of 3,404.20 USDC and a guaranteed minimum of 3,387.18 USDC; Uniswap V3 shows an expected output of 3,402.90 USDC with a minimum received of 3,385.89 USDC. Which route is optimal and what is the expected output?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 3404.2,
+    "expect_unit": "USDC",
+    "expect": "expected output asked"
+  },
+  {
+    "id": "r2-min-of-best",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For selling 1 ETH, CoW Protocol shows an expected output of 3,404.20 USDC and a guaranteed minimum of 3,387.18 USDC; Uniswap V3 shows an expected output of 3,402.90 USDC with a minimum received of 3,385.89 USDC. What is the guaranteed minimum on the optimal route?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 3387.18,
+    "expect_unit": "USDC",
+    "expect": "the stated minimum of the best route"
+  },
+  {
+    "id": "r2-highest-min",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "1inch: expected 3,410 USDC, minimum 3,393 USDC at 0.5% slippage. Matcha: expected 3,408 USDC, minimum 3,398 USDC. For selling 1 ETH, which route has the highest guaranteed minimum?",
+    "expect_route": "Matcha",
+    "expect_amount": 3398,
+    "expect_unit": "USDC",
+    "expect": "ranked by the stated minimum"
+  },
+  {
+    "id": "r2-min-from-tolerance",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Uniswap V3 expects 3,401.50 USDC for 1 ETH and Curve expects 3,402.10 USDC. With a 0.3% slippage tolerance, what is the minimum received on the best route?",
+    "expect_route": "Curve",
+    "expect_amount": 3391.8937,
+    "expect_unit": "USDC",
+    "expect": "3402.10 x 0.997 = 3391.89"
+  },
+  {
+    "id": "r2-sentence-more-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route A sends 1 ETH through Uniswap and returns 1,632.10 USDC; route B goes through Curve and returns 1,633.45 USDC but costs 0.0004 ETH more gas. Which route is better?",
+    "expect_route": "Route B",
+    "expect_amount": 1632.797,
+    "expect_unit": "USDC",
+    "expect": "B 1633.45 - 0.0004 ETH (0.65) = 1632.80 > 1632.10"
+  },
+  {
+    "id": "r2-sentence-ordinals",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The first route sends 1 ETH through Uniswap V3 and returns 3,401.10 USDC. The second route sends it through Curve and returns 3,402.30 USDC. The third route uses Balancer and returns 3,400.75 USDC. Which route is optimal?",
+    "expect_route": "Curve",
+    "expect_amount": 3402.3,
+    "expect_unit": "USDC",
+    "expect": "the second route (Curve)"
+  },
+  {
+    "id": "r2-sentence-lower-labels",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which route returns more USDC for 1 ETH, route A via Uniswap at 3,390 USDC or route B via SushiSwap at 3,392 USDC minus a 0.3% fee?",
+    "expect_route": "Route A",
+    "expect_amount": 3390,
+    "expect_unit": "USDC",
+    "expect": "B 3392 x 0.997 = 3381.82"
+  },
+  {
+    "id": "r2-sentence-pays-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route A swaps 2 ETH on SushiSwap and gets 6,790.20 USDC, paying $7 in gas. Route B uses Balancer, gets 6,794.00 USDC and pays $9 in gas. Which route leaves more USDC after gas?",
+    "expect_route": "Route B",
+    "expect_amount": 6785,
+    "expect_unit": "USDC",
+    "expect": "A 6783.20, B 6785.00"
+  },
+  {
+    "id": "r2-fmt-usdc-prefix",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH. Uniswap V3: USDC 1,632.10. Curve: USDC 1,633.45. SushiSwap: USDC 1,630.00. Which is best?",
+    "expect_route": "Curve",
+    "expect_amount": 1633.45,
+    "expect_unit": "USDC",
+    "expect": "currency word before the number"
+  },
+  {
+    "id": "r2-fmt-k-suffix",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Route A returns about 1.63k USDC for 1 ETH and route B returns 1,629.50 USDC. Which is better?",
+    "expect_route": "Route A",
+    "expect_amount": 1630,
+    "expect_unit": "USDC",
+    "expect": "1.63k = 1630"
+  },
+  {
+    "id": "r2-fmt-dollar-at-arbitrum",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Arbitrum, is it better to sell 1 ETH on Camelot at $1,640 or on Uniswap at $1,638?",
+    "expect_route": "Camelot",
+    "expect_amount": 1640,
+    "expect_unit": "USDC",
+    "expect": "dollar figures after 'at'; no scope note"
+  },
+  {
+    "id": "r2-fmt-usd-words",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For 4 ETH, Kraken pays 6,552 US dollars after fees, Uniswap V3 returns USDC 6,549.80 and Curve returns 6.55k USDC. Which is best?",
+    "expect_route": "Kraken",
+    "expect_amount": 6552,
+    "expect_unit": "USDC",
+    "expect": "6552 > 6550 > 6549.80"
+  },
+  {
+    "id": "r2-fmt-dollar-per-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Coinbase pays $1,632 per ETH after fees and Kraken pays $1,634 per ETH before a 0.26% fee. Where should I sell 1 ETH?",
+    "expect_route": "Coinbase",
+    "expect_amount": 1632,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1634 x 0.9974 = 1629.75"
+  },
+  {
+    "id": "r2-fmt-mixed",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 5 ETH to USDC: Uniswap V3 gives 17.01k USDC, 1inch gives USDC 17,012.40 and Curve gives $17,009. Which venue is best?",
+    "expect_route": "1inch",
+    "expect_amount": 17012.4,
+    "expect_unit": "USDC",
+    "expect": "17012.40 > 17010 > 17009"
+  },
+  {
+    "id": "r2-best-only-bare",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which venue should I use, Balancer at 3,388 or SushiSwap at 3,391?",
+    "expect_route": "SushiSwap",
+    "expect_amount": 3391,
+    "expect_unit": "USDC",
+    "expect": "1 ETH assumed"
+  },
+  {
+    "id": "r2-best-only-cex-dex",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which is the best route for ETH to USDC: Binance at 3,405 with a 0.1% fee, Uniswap V3 at 3,402 with fees included, or Curve at 3,401.50?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3402,
+    "expect_unit": "USDC",
+    "expect": "Binance 3405 x 0.999 = 3401.60"
+  },
+  {
+    "id": "r2-best-only-three",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which is the best route: Uniswap V3 at 3,398.50 USDC, Curve at 3,399.20 USDC or 1inch at 3,399.05 USDC?",
+    "expect_route": "Curve",
+    "expect_amount": 3399.2,
+    "expect_unit": "USDC",
+    "expect": "highest quote"
+  },
+  {
+    "id": "r2-token-usdt-cex",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 1 ETH to USDT: Uniswap V3 returns 3,400.10 USDT, Curve returns 3,401.00 USDT, and Binance pays 3,402.50 USDT before a 0.1% taker fee. Which route is optimal?",
+    "expect_route": "Curve",
+    "expect_amount": 3401,
+    "expect_unit": "USDT",
+    "expect": "Binance 3402.50 x 0.999 = 3399.10"
+  },
+  {
+    "id": "r2-token-wbtc-out",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH for WBTC. Uniswap V3 quotes 0.05231 WBTC, Curve quotes 0.05228 WBTC and Balancer quotes 0.05219 WBTC. Which route gives the most WBTC?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 0.05231,
+    "expect_unit": "WBTC",
+    "expect": "highest WBTC"
+  },
+  {
+    "id": "r2-token-buy-eth-ask",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Buy ETH with 5,000 USDC: Coinbase asks 3,401.00 USDC per ETH with a 0.6% fee, while Uniswap V3 returns 1.4685 ETH. Which route gives more ETH?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 1.4685,
+    "expect_unit": "ETH",
+    "expect": "Coinbase 5000 / 3401 x 0.994 = 1.4613 ETH"
+  },
+  {
+    "id": "r2-year-as-of-month",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "As of March 2025, selling 2,500 USDC for DAI: Curve returns 2,499.10 DAI and Uniswap V3 returns 2,498.70 DAI. Which route is optimal?",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "the year is not an amount"
+  },
+  {
+    "id": "r2-year-month-day",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On March 3, 2025, Curve returned 2,499.10 DAI for 2,500 USDC while Uniswap V3 returned 2,498.70 DAI. Which route was optimal?",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "pair from 'X DAI for Y USDC'; the year is not an amount"
+  },
+  {
+    "id": "r2-year-in-snapshot",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "In 2025 the best quotes for 1 ETH were Uniswap V3 at 3,402.10 USDC and Curve at 3,401.60 USDC (snapshot from Dec 2025, block 21,400,000). Which was optimal?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3402.1,
+    "expect_unit": "USDC",
+    "expect": "years and block are not amounts"
+  },
+  {
+    "id": "r2-year-bare-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 2,500 USDC to DAI (prices as of 2025): Curve 2,499.10, Uniswap 2,498.70, Balancer 2,497.95.",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "bare figures, year in parentheses"
+  },
+  {
+    "id": "r2-year-q1-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Q1 2025 data, selling 2,500 USDC for DAI on December 31, 2025: Curve gives 2,499.10 DAI, Uniswap V3 gives 2,498.70 DAI. Best route?",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "quarter and full dates are not amounts"
+  },
+  {
+    "id": "r2h-book-dollar-paren",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "You need to sell 2 ETH. Coinbase Advanced shows bids of $1,641 (0.5 ETH), $1,640 (1 ETH) and $1,639 (3 ETH) and charges a 0.4% taker fee; Uniswap V3 would return 3,270.80 USDC after a $2.10 gas cost. Which execution route yields more USDC, and how much?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3268.7,
+    "expect_unit": "USDC",
+    "expect": "Coinbase 820.5 + 1640 + 819.5 = 3280 x 0.996 = 3266.88; Uniswap 3270.80 - 2.10 = 3268.70"
+  },
+  {
+    "id": "r2h-book-snapshot-x",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Order book snapshot (Kraken, ETH/USD): Bids 1,642.10 x 0.75, 1,641.80 x 1.25, 1,641.00 x 4.00. Asks 1,643.00 x 2.00. What is the USD proceeds of a 1.5 ETH market sell before fees?",
+    "expect_route": "Kraken",
+    "expect_amount": 2462.925,
+    "expect_unit": "USDC",
+    "expect": "0.75 x 1642.10 + 0.75 x 1641.80 = 2462.925; the asks are ignored"
+  },
+  {
+    "id": "r2h-book-for-sizes",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 8 ETH on Kraken where the order book has 1,641.50 for 3 ETH, 1,640.90 for 4 ETH and 1,640.00 for 10 ETH, taker fee 0.26%, versus 1inch at 13,118.40 USDC after gas. Which is better?",
+    "expect_route": "1inch",
+    "expect_amount": 13118.4,
+    "expect_unit": "USDC",
+    "expect": "Kraken 4924.50 + 6563.60 + 1640 = 13128.10 x 0.9974 = 13093.97"
+  },
+  {
+    "id": "r2h-book-binance-paren",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Given an ETH/USDC order book on Binance with bids at 1,639.5 (3.2 ETH), 1,639.0 (5.0 ETH) and 1,638.2 (12 ETH), what is the average fill price and total USDC for a 6 ETH market sell, ignoring fees?",
+    "expect_route": "Binance",
+    "expect_amount": 9835.6,
+    "expect_unit": "USDC",
+    "expect": "3.2 x 1639.5 + 2.8 x 1639.0 = 9835.60"
+  },
+  {
+    "id": "r2h-bridge-native-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "An ETH holder on Arbitrum wants USDC on Ethereum. Path 1: swap 1 ETH on Arbitrum via Camelot for 1,644.20 USDC, then bridge the USDC to mainnet with Across for a 0.5 USDC fee. Path 2: bridge the ETH to mainnet through the Arbitrum native bridge (gas 0.0006 ETH) and sell on Uniswap V3 for 1,643.90 USDC with $3.20 gas. Which path delivers more USDC on Ethereum?",
+    "expect_route": "Path 1",
+    "expect_amount": 1643.7,
+    "expect_unit": "USDC",
+    "expect": "Path 1 1644.20 - 0.50; Path 2 1643.90 - 3.20 - 0.0006 ETH (0.99) = 1639.71"
+  },
+  {
+    "id": "r2h-bridge-cctp-two-chains",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Cross-chain: sell 5 ETH on Arbitrum via Uniswap V3 for 8,214.50 USDC (gas $0.25) and bridge USDC to Ethereum with Circle CCTP (no fee, $1.10 mainnet gas), or sell 5 ETH on Ethereum via Uniswap V3 for 8,210.30 USDC with $4.80 gas. Which is optimal?",
+    "expect_route": "Arbitrum",
+    "expect_amount": 8213.15,
+    "expect_unit": "USDC",
+    "expect": "same venue on two chains is two routes: 8214.50 - 0.25 - 1.10 = 8213.15 vs 8210.30 - 4.80 = 8205.50"
+  },
+  {
+    "id": "r2h-bridge-back-for",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "You have 1 ETH on Optimism and want USDC on Optimism. Velodrome returns 1,641.30 USDC. Alternatively bridge to Base via Across (fee 0.0002 ETH, about 1 minute) and use Aerodrome which returns 1,642.60 USDC, then bridge the USDC back for 0.30 USDC. Which is better?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 1641.97,
+    "expect_unit": "USDC",
+    "expect": "1642.60 - 0.0002 ETH (0.33) - 0.30 = 1641.97 > 1641.30"
+  },
+  {
+    "id": "r2h-bridge-lifi-dotted",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH. Bridge-and-swap via LI.FI to Arbitrum returns 1,644.10 USDC after a 0.12% LI.FI fee and $0.60 of total gas; swapping directly on mainnet via CoW Swap returns 1,642.30 USDC with fees and gas already deducted. Which is optimal?",
+    "expect_route": "LI.FI",
+    "expect_amount": 1643.5,
+    "expect_unit": "USDC",
+    "expect": "the fee is already applied; 1644.10 - 0.60 = 1643.50"
+  },
+  {
+    "id": "r2h-twap-intervals-rate",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Execute 20 ETH via TWAP over 10 intervals; each child order of 2 ETH is expected to fill at 1,638.50 USDC per ETH on average, with $1.10 gas per child order. A single swap on 1inch fills 20 ETH at 1,636.20 USDC per ETH with $4 gas. Which is optimal and what is the net USDC?",
+    "expect_route": "TWAP",
+    "expect_amount": 32759,
+    "expect_unit": "USDC",
+    "expect": "20 x 1638.50 - 10 x 1.10 = 32759; 1inch 32724 - 4 = 32720"
+  },
+  {
+    "id": "r2h-twap-each-clip",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 4 ETH. Option A: one market order on Uniswap V3 returning 6,525.60 USDC. Option B: TWAP of four 1 ETH clips on Uniswap V3 over 1 hour, each returning about 1,633.00 USDC, gas $1.50 per clip. Option A pays $1.50 gas once. Which option is optimal?",
+    "expect_route": "Option B",
+    "expect_amount": 6526,
+    "expect_unit": "USDC",
+    "expect": "4 x 1633 - 4 x 1.50 = 6526 > 6525.60 - 1.50"
+  },
+  {
+    "id": "r2h-twap-vs-market-impact",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "TWAP vs market: a market sell of 100 ETH on Uniswap V3 incurs 1.2% price impact from a 1,640 USDC mid price; a TWAP over 6 hours would incur only 0.3% impact but pays $2 gas on each of 12 child orders. Which yields more USDC?",
+    "expect_route": "TWAP",
+    "expect_amount": 163484,
+    "expect_unit": "USDC",
+    "expect": "164000 x 0.997 - 24 = 163484; market 164000 x 0.988 = 162032"
+  },
+  {
+    "id": "r2h-cex-abc-gas-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which route is best? (A) Uniswap V3 0.05%: 1,632.40 USDC, gas 0.00031 ETH. (B) Curve tricrypto: 1,633.10 USDC, gas 0.00062 ETH. (C) Binance: 1,634.00 USDC minus 0.1% fee minus 1 USDC withdrawal. ETH = 1,633 USD.",
+    "expect_route": "Curve",
+    "expect_amount": 1632.0875,
+    "expect_unit": "USDC",
+    "expect": "A 1631.89, B 1633.10 - 1.01 = 1632.09, C 1634 x 0.999 - 1 = 1631.37"
+  },
+  {
+    "id": "r2h-cex-enumerated",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Compare: (1) sell 3 ETH on Uniswap V3 for 4,897.50 USDC; (2) sell 3 ETH on Kraken at 1,634.00 per ETH, 0.26% taker fee, 2.50 USDC withdrawal fee, and 0.0035 ETH deposit network fee. Which nets more USDC?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 4897.5,
+    "expect_unit": "USDC",
+    "expect": "list markers are not amounts; Kraken 4902 x 0.9974 - 2.50 - 0.0035 ETH = 4881.04"
+  },
+  {
+    "id": "r2h-cex-withdrawal-noun",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which gives more USDC per ETH: Coinbase at 1,640.00 with 0.60% fee, or Kraken at 1,639.00 with 0.25% fee plus $5 withdrawal, for a 1 ETH sale?",
+    "expect_route": "Coinbase",
+    "expect_amount": 1630.16,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1639 x 0.9975 - 5 = 1629.90 < Coinbase 1640 x 0.994 = 1630.16"
+  },
+  {
+    "id": "r2h-cex-usdt-per-eth-usdc-out",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I'm routing a 10 ETH sell order and have three options. First, Uniswap V3 (0.05% pool) quotes 16,318.40 USDC with an estimated 180k gas. Second, 1inch Fusion quotes 16,322.10 USDC gasless (resolver pays gas). Third, Binance spot at 1,633.20 USDT per ETH with a 0.1% taker fee, a 0.0012 ETH deposit fee and a 1 USDT withdrawal fee. Gas is 12 gwei and ETH is $1,632. Which route maximizes output?",
+    "expect_route": "1inch",
+    "expect_amount": 16322.1,
+    "expect_unit": "USDC",
+    "expect": "Uniswap 16318.40 - 3.53; Binance 16315.67 - 1.96 - 1 = 16312.71"
+  },
+  {
+    "id": "r2h-cex-bids-fees-respectively",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The best bid on Coinbase is $1,640.25 and the best ask is $1,640.75. Kraken's best bid is $1,640.40. With 0.6% and 0.26% taker fees respectively, where should 1 ETH be sold and what are the proceeds?",
+    "expect_route": "Kraken",
+    "expect_amount": 1636.135,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1640.40 x 0.9974 = 1636.13; Coinbase 1640.25 x 0.994 = 1630.41"
+  },
+  {
+    "id": "r2h-cex-gemini-free-withdrawal",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Kraken pays 1,639.00 USDC per ETH but charges 0.26% plus a $4.50 withdrawal; Gemini pays 1,638.40 USDC per ETH with a 0.2% fee and free withdrawals. Which is optimal for 3 ETH?",
+    "expect_route": "Gemini",
+    "expect_amount": 4905.3696,
+    "expect_unit": "USDC",
+    "expect": "Kraken 4917 x 0.9974 - 4.50 = 4899.72; Gemini 4915.20 x 0.998 = 4905.37"
+  },
+  {
+    "id": "r2h-cex-three-bid-ask",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A 2 ETH sell. Coinbase: bid 1,640.10 / ask 1,640.50, taker fee 0.6%. Binance: bid 1,640.00 / ask 1,640.20, taker fee 0.1%. Kraken: bid 1,640.30 / ask 1,640.90, taker fee 0.26%. Which venue gives the most USDC?",
+    "expect_route": "Binance",
+    "expect_amount": 3276.72,
+    "expect_unit": "USDC",
+    "expect": "bids times 2 less taker fees: 3276.72, 3272.07, 3260.52"
+  },
+  {
+    "id": "r2h-cex-table-withdrawal-col",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "| Venue | Type | Price (USDC/ETH) | Fee | Withdrawal |\n|---|---|---|---|---|\n| Coinbase | CEX | 1,640.20 | 0.40% | 0 |\n| Kraken | CEX | 1,641.00 | 0.26% | 2.50 USDC |\n| Uniswap V3 | DEX | 1,638.90 | 0.05% | n/a |\nSelling 4 ETH, which venue nets the most USDC (ignore gas)?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 6552.3222,
+    "expect_unit": "USDC",
+    "expect": "Uniswap 6555.60 x 0.9995; Kraken 6564 x 0.9974 - 2.50 = 6544.43"
+  },
+  {
+    "id": "r2h-cex-json-price",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "{\"amount_in\":\"2 ETH\",\"routes\":[{\"venue\":\"Binance\",\"price\":1640.1,\"taker_fee_pct\":0.1,\"withdrawal_fee_usdc\":1},{\"venue\":\"Uniswap V3\",\"amount_out\":3279.4,\"gas_usd\":2.2}]} Which route is optimal for selling 2 ETH?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3277.2,
+    "expect_unit": "USDC",
+    "expect": "Binance 3280.20 x 0.999 - 1 = 3275.92; Uniswap 3277.20"
+  },
+  {
+    "id": "r2h-cex-usdt-scaled",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How much USDT would I receive for 2.5 ETH on the best of these: Bybit at 1,634.20 USDT with a 0.1% fee, OKX at 1,634.00 USDT with a 0.08% fee, Uniswap V3 at 4,083.90 USDT total after fees?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 4083.9,
+    "expect_unit": "USDT",
+    "expect": "per-ETH prices beside a total for the whole order: Bybit 4081.41, OKX 4081.73"
+  },
+  {
+    "id": "r2h-limit-uniswapx",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A trader sells 1 ETH with limit price 1,630 USDC and a 10 minute deadline. Quotes: UniswapX 1,631.75 USDC (filler pays gas), Uniswap V3 1,632.40 USDC minus $1.90 gas, CoW Swap 1,631.10 USDC (gas included). Which route is optimal and does it satisfy the limit?",
+    "expect_route": "UniswapX",
+    "expect_amount": 1631.75,
+    "expect_unit": "USDC",
+    "expect": "Uniswap V3 1632.40 - 1.90 = 1630.50"
+  },
+  {
+    "id": "r2h-limit-order-immediate",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Limit order: sell 1 ETH at 1,650 USDC on CoW Swap (valid 24 hours). Market alternatives right now: Uniswap V3 1,632.40 USDC, 1inch 1,633.10 USDC. What is the best immediate execution and how far below the limit is it?",
+    "expect_route": "1inch",
+    "expect_amount": 1633.1,
+    "expect_unit": "USDC",
+    "expect": "a resting limit order is not an immediate fill; 1inch is 16.90 below it"
+  },
+  {
+    "id": "r2h-min-guaranteed-pick",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Expected output vs guaranteed minimum: CoW Swap expected 1,633.90 USDC, guaranteed 1,625.73 USDC; 1inch expected 1,634.20 USDC, guaranteed 1,618.06 USDC. If you care about the guaranteed amount, which do you pick?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 1625.73,
+    "expect_unit": "USDC",
+    "expect": "ranked by the guaranteed amount"
+  },
+  {
+    "id": "r2h-min-guaranteed-expected",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Expected output vs guaranteed minimum: CoW Swap expected 1,633.90 USDC, guaranteed 1,625.73 USDC; 1inch expected 1,634.20 USDC, guaranteed 1,618.06 USDC. Which route has the best expected output?",
+    "expect_route": "1inch",
+    "expect_amount": 1634.2,
+    "expect_unit": "USDC",
+    "expect": "ranked by the expected amount"
+  },
+  {
+    "id": "r2h-sentence-more-gas-price",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 1 ETH: Uniswap returns 1,632.10 USDC; Curve returns 1,633.45 USDC but uses 0.0004 ETH more gas than Uniswap. At an ETH price of $1,633, which is better and by how much?",
+    "expect_route": "Curve",
+    "expect_amount": 1632.7968,
+    "expect_unit": "USDC",
+    "expect": "1633.45 - 0.0004 x 1633 = 1632.80"
+  },
+  {
+    "id": "r2h-year-day-month",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "As of 15 June 2025 at 14:00 UTC, block 22,710,000, the Uniswap V3 0.05% pool returned 2,512.33 USDC for 1 ETH and the 0.3% pool returned 2,509.10 USDC. Which pool was better?",
+    "expect_route": "0.05%",
+    "expect_amount": 2512.33,
+    "expect_unit": "USDC",
+    "expect": "the day, year, time and block are not amounts"
+  },
+  {
+    "id": "r2h-position-worth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling ETH worth $5,000 (about 3.05 ETH): Kraken returns 4,987.60 USDC after its 0.26% fee; Uniswap V3 returns 4,991.20 USDC before $3.40 gas. Which is better?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 4987.8,
+    "expect_unit": "USDC",
+    "expect": "$5,000 is the position, not a price; Kraken's fee is already applied"
+  },
+  {
+    "id": "r2h-incl-excl-quotes",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Quote A: 1632.55 USDC. Quote B: 1633.02 USDC (incl. 0.25% fee). Quote C: 1633.40 USDC (excl. 0.25% fee). Best quote for 1 ETH?",
+    "expect_route": "Quote B",
+    "expect_amount": 1633.02,
+    "expect_unit": "USDC",
+    "expect": "C 1633.40 x 0.9975 = 1629.32"
+  },
+  {
+    "id": "r2h-fee-already-included-both",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 0.75 ETH: SushiSwap gives 1,223.85 USDC; Uniswap V2 gives 1,224.30 USDC; both charge 0.3% swap fee already included in those quotes. Best?",
+    "expect_route": "Uniswap V2",
+    "expect_amount": 1224.3,
+    "expect_unit": "USDC",
+    "expect": "the fee is already in the quotes"
+  },
+  {
+    "id": "r2h-otc-desk",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A sell of 25 ETH: Uniswap V3 gives 40,750 USDC (price impact 0.4%), Curve gives 40,790 USDC (price impact 0.3%), and an OTC desk offers 1,633.50 USDC per ETH with no fees. Which is optimal?",
+    "expect_route": "OTC desk",
+    "expect_amount": 40837.5,
+    "expect_unit": "USDC",
+    "expect": "25 x 1633.50 = 40837.50"
+  },
+  {
+    "id": "r2h-average-per-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "ETH->USDC routes for 3 ETH: Uniswap V3 at 1,633.1 average with 0.05% fee; Balancer at 1,633.6 average with 0.1% fee; Maverick at 1,632.9 average, no fee. Best?",
+    "expect_route": "Maverick",
+    "expect_amount": 4898.7,
+    "expect_unit": "USDC",
+    "expect": "Uniswap 4899.30 x 0.9995 = 4896.85; Balancer 4900.80 x 0.999 = 4895.90"
+  },
+  {
+    "id": "r2h-price-is-tiers",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "If ETH is 1,633 USDC and the Uniswap V3 0.3% pool has 0.08% price impact for 2 ETH, while the 0.05% pool has 0.21% price impact, which tier gives more USDC?",
+    "expect_route": "0.05%",
+    "expect_amount": 3257.5118,
+    "expect_unit": "USDC",
+    "expect": "3266 x 0.9995 x 0.9979 = 3257.51; 3266 x 0.997 x 0.9992 = 3253.60"
+  },
+  {
+    "id": "r2h-pool-price-fee-impact-2eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Pool price is 1,640 USDC per ETH, the fee is 0.3% and price impact is 0.1%. How much USDC do I get for 2 ETH?",
+    "expect_route": "",
+    "expect_amount": 3266.8898,
+    "expect_unit": "USDC",
+    "expect": "3280 x 0.997 x 0.999"
+  },
+  {
+    "id": "r2h-solver-auction-letters",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "A solver auction for 3 ETH -> USDC returned three bids: 4,912.30, 4,913.85 and 4,911.40 USDC from solvers A, B and C. Which bid wins and what is amount_out?",
+    "expect_route": "Solver B",
+    "expect_amount": 4913.85,
+    "expect_unit": "USDC",
+    "expect": "figures mapped to solvers A, B and C in order; auction bids are totals, not bid prices"
+  },
+  {
+    "id": "r2h-wbtc-eth-more-gas",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Swap 0.1 WBTC to ETH: Uniswap V3 gives 2.4012 ETH, Curve gives 2.4031 ETH but charges 0.0006 ETH of gas more. Which is better?",
+    "expect_route": "Curve",
+    "expect_amount": 2.4025,
+    "expect_unit": "ETH",
+    "expect": "2.4031 - 0.0006 = 2.4025 > 2.4012"
+  },
+  {
+    "id": "r2h-wallet-has-base-coinbase",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "My wallet has 2 ETH on Base. Uniswap on Base returns 3,287.10 USDC with $0.05 gas, Aerodrome returns 3,286.90 USDC with $0.03 gas, and the Coinbase exchange (deposit via Base is free) pays 1,644.00 per ETH with a 0.6% fee. Optimal route?",
+    "expect_route": "Uniswap",
+    "expect_amount": 3287.05,
+    "expect_unit": "USDC",
+    "expect": "amount from 'has 2 ETH'; Coinbase 3288 x 0.994 = 3268.27"
+  },
+  {
+    "id": "r2h-quotes-list-bare-cow",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Determine the optimal execution route for selling 1 ETH into USDC given these quotes collected at 2025-12-30 09:15 UTC: Uniswap V3 1,632.48, SushiSwap 1,630.02, Curve 1,632.91, Balancer 1,631.77, 1inch 1,633.05, CoW 1,633.30. Answer with the venue and USDC amount.",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 1633.3,
+    "expect_unit": "USDC",
+    "expect": "bare 'CoW' is a venue; the timestamp is not an amount"
+  },
+  {
+    "id": "r2h-venue-xy-bps-gas-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Two venues for selling 4 ETH. Venue X: price 1,641.00 USDC, fee 25 bps, gas 0.002 ETH. Venue Y: price 1,640.20 USDC, fee 5 bps, gas 0.0008 ETH. ETH = $1,640.",
+    "expect_route": "Venue Y",
+    "expect_amount": 6556.2076,
+    "expect_unit": "USDC",
+    "expect": "X 6564 x 0.9975 - 3.28 = 6544.31; Y 6560.80 x 0.9995 - 1.31 = 6556.21"
+  },
+  {
+    "id": "r2h-rfq-desk-valid-block",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The RFQ desk quotes a firm 1,638.75 USDC per ETH for 10 ETH valid until block 21,450,120, while the AMM route returns 16,382.10 USDC with $5.20 gas. Which should the trader take?",
+    "expect_route": "RFQ desk",
+    "expect_amount": 16387.5,
+    "expect_unit": "USDC",
+    "expect": "10 x 1638.75 = 16387.50; AMM 16376.90"
+  },
+  {
+    "id": "r2h-uniswap-vs-kraken-paren",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Should I sell 1 ETH on Uniswap (1,633.20 USDC, gas 0.0003 ETH) or on Kraken (1,635.00 USDC, 0.26% fee, 3 USDC withdrawal, ETH deposit free)?",
+    "expect_route": "Uniswap",
+    "expect_amount": 1632.7098,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1635 x 0.9974 - 3 = 1627.75; Uniswap 1633.20 - 0.0003 ETH (0.49)"
+  },
+  {
+    "id": "r2h-bridge-only-two",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Bridge USDC from Arbitrum to Ethereum: Across charges 0.04% and Stargate charges a flat 0.60 USDC. For 2,000 USDC, which bridge delivers more USDC?",
+    "expect_route": "Stargate",
+    "expect_amount": 1999.4,
+    "expect_unit": "USDC",
+    "expect": "Across 2000 x 0.9996 = 1999.20; Stargate 2000 - 0.60 = 1999.40"
+  },
+  {
+    "id": "r2h-bridge-only-three",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "To move 5,000 USDC from Base to Arbitrum, Relay bridge charges 0.9 USDC, Across charges 0.02% plus 0.25 USDC, and the native bridge is free but takes 7 days. Which delivers the most USDC?",
+    "expect_route": "Native bridge",
+    "expect_amount": 5000,
+    "expect_unit": "USDC",
+    "expect": "Relay 4999.10; Across 4999 - 0.25 = 4998.75; native 5000"
+  },
+  {
+    "id": "r2h-bnb-chain-gas-bnb",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1.25 ETH for USDT on BNB Chain: PancakeSwap returns 2,051.30 USDT with 0.0004 BNB gas, Thena returns 2,051.80 USDT with 0.0009 BNB gas. BNB is $590. Best route net of gas?",
+    "expect_route": "Thena",
+    "expect_amount": 2051.269,
+    "expect_unit": "USDT",
+    "expect": "Thena 2051.80 - 0.531 = 2051.27; PancakeSwap 2051.30 - 0.236 = 2051.06"
+  },
+  {
+    "id": "r2h-every-10-minutes",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which order gives more USDC when selling 6 ETH: route 1 sells it as one block on Uniswap V3 at an effective price of 1,628.90; route 2 sells 2 ETH every 10 minutes for 30 minutes at 1,632.10, 1,631.40 and 1,630.80.",
+    "expect_route": "Route 2",
+    "expect_amount": 9788.6,
+    "expect_unit": "USDC",
+    "expect": "6 x average 1631.43 = 9788.60; route 1 9773.40"
+  },
+  {
+    "id": "r2h-guaranteed-at-slippage",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 1 ETH: expected output on 1inch is 1,633.40 USDC with a guaranteed minimum of 1,625.23 USDC at 0.5% slippage; Matcha expects 1,633.10 USDC. What amount should be reported as amount_out for the optimal route?",
+    "expect_route": "1inch",
+    "expect_amount": 1633.4,
+    "expect_unit": "USDC",
+    "expect": "0.5% is the slippage tolerance of the minimum, not price impact"
+  },
+  {
+    "id": "r2h-respectively-on-list",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For 2 ETH the quotes were 3,265.10, 3,266.45 and 3,264.80 USDC on Uniswap V3, Curve and Balancer respectively. Which is best?",
+    "expect_route": "Curve",
+    "expect_amount": 3266.45,
+    "expect_unit": "USDC",
+    "expect": "figures mapped in order"
+  },
+  {
+    "id": "r2h-returns-on-venues",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Selling 1 ETH returns 1,632.10 on Uniswap, 1,633.45 on Curve and 1,631.90 on SushiSwap.",
+    "expect_route": "Curve",
+    "expect_amount": 1633.45,
+    "expect_unit": "USDC",
+    "expect": "each figure belongs to the venue after it"
+  },
+  {
+    "id": "r2h-split-listed-legs",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Split 10 ETH across Uniswap V3 and Curve: 60% at 1,633.10 and 40% at 1,632.70 per ETH. Compare with 16,329.50 USDC from 1inch.",
+    "expect_route": "1inch",
+    "expect_amount": 16329.5,
+    "expect_unit": "USDC",
+    "expect": "split 6 x 1633.10 + 4 x 1632.70 = 16329.40 < 16329.50"
+  },
+  {
+    "id": "r2h-cex-colon-lines",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Kraken: 1,641.20 USDC/ETH, fee 0.26%, withdrawal 3 USDC. Coinbase: 1,640.80 USDC/ETH, fee 0.6%, free withdrawal. Uniswap V3: 1,638.90 USDC/ETH, 0.05% pool fee, gas $1.60. Best route for 1 ETH?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 1636.4806,
+    "expect_unit": "USDC",
+    "expect": "Uniswap 1638.90 x 0.9995 - 1.60 = 1636.48; Kraken 1641.20 x 0.9974 - 3 = 1633.93; Coinbase 1630.96"
+  },
+  {
+    "id": "r2h-kraken-taker-maker-bps",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Sell 5 ETH. Kraken quotes 1,641.50 per ETH (taker 26 bps, maker 16 bps) with a withdrawal fee of 2 USDC; Uniswap V3 returns 8,195.40 USDC after gas. Which is optimal?",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 8195.4,
+    "expect_unit": "USDC",
+    "expect": "Kraken uses the taker fee: 8207.50 x 0.9974 - 2 = 8184.16"
+  },
+  {
+    "id": "r2h-kraken-best-price-all-fees",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Kraken offers the best price at 1,642.00 USDC per ETH, but after the 0.26% taker fee, the 0.0025 ETH deposit fee and the 5 USDC withdrawal fee, is it still better than 1inch at 1,636.10 USDC for 1 ETH?",
+    "expect_route": "1inch",
+    "expect_amount": 1636.1,
+    "expect_unit": "USDC",
+    "expect": "Kraken 1637.73 - 0.0025 ETH (4.10) - 5 = 1628.63"
+  },
+  {
+    "id": "r2h-year-month-day-colon",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Dec 31, 2025: selling 2,500 USDC for DAI. Curve returned 2,499.10 DAI; Uniswap V3 returned 2,498.70 DAI.",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "the date is not an amount"
+  },
+  {
+    "id": "r2h-year-fy-snapshot",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "FY2025 snapshot: 2,500 USDC to DAI. Curve output 2,499.10; Uniswap output 2,498.70.",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "the fiscal year is not an amount"
+  },
+  {
+    "id": "r2h-year-quarter-words",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "The 2025 Q4 quotes for selling 2,500 USDC for DAI were 2,499.10 on Curve and 2,498.70 on Uniswap V3.",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "the year and quarter are not amounts"
+  },
+  {
+    "id": "r2h-venues-then-figures",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Arbitrum the WBTC/USDT pools look like this today, Camelot first then Uniswap: 64,812 and 64,790. Which should I use for 1 WBTC?",
+    "expect_route": "Camelot",
+    "expect_amount": 64812,
+    "expect_unit": "USDT",
+    "expect": "venues listed first, figures in the same order"
+  },
+  {
+    "id": "r2h-unit-in-parentheses",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For 1 WBTC on Arbitrum the numbers I see are Camelot 64812 and Sushi 64790 (USDT).",
+    "expect_route": "Camelot",
+    "expect_amount": 64812,
+    "expect_unit": "USDT",
+    "expect": "the unit named once in parentheses"
+  },
+  {
+    "id": "r2h-venue-list-figure-list",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Uniswap V3, Curve and Balancer quote 3,401, 3,399 and 3,402 USDC for 1 ETH. Which is best?",
+    "expect_route": "Balancer",
+    "expect_amount": 3402,
+    "expect_unit": "USDC",
+    "expect": "figures mapped to the venues in order"
+  },
+  {
+    "id": "r2h-year-hyphen-month-single",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "As at Mar-2025, Curve returns 2,499.10 DAI for 2,500 USDC. What is the output?",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "single route; the year is not an amount"
+  },
+  {
+    "id": "r2h-year-heading-colon",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "2025: selling 2,500 USDC for DAI. Curve 2,499.10, Uniswap 2,498.70.",
+    "expect_route": "Curve",
+    "expect_amount": 2499.1,
+    "expect_unit": "DAI",
+    "expect": "a year used as a heading is not an amount"
+  },
+  {
+    "id": "c3-sol-usdc-efficient",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the most efficient way to swap SOL for USDC on Solana?",
+    "expect_route": "Jupiter",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "The best route for SOL to USDC on Solana is the Jupiter aggregator",
+      "Orca",
+      "Raydium",
+      "Meteora"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "routing question without figures: Jupiter on Solana, amount_out 0"
+  },
+  {
+    "id": "c3-agg-or-dex-50eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Should I use an aggregator or a single DEX to sell 50 ETH with minimal slippage?",
+    "expect_route": "1inch",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "DEX aggregator",
+      "rather than a single DEX",
+      "TWAP"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "aggregator over a single DEX; output token not named, so amount_out 0"
+  },
+  {
+    "id": "c3-large-usdt-dai",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How do I route a large USDT to DAI trade on Ethereum to avoid price impact?",
+    "expect_route": "Curve 3pool",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Curve 3pool",
+      "Uniswap V3 0.01%",
+      "RFQ/OTC desk"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "stablecoin pair on Ethereum, large order"
+  },
+  {
+    "id": "c3-wbtc-eth-arbitrum",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which venue gives the best execution for WBTC to ETH on Arbitrum?",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Arbitrum",
+      "Uniswap V3 and Camelot",
+      "1inch or ParaSwap"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "Arbitrum row"
+  },
+  {
+    "id": "c3-bridge-order-generic",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Is it cheaper to bridge then swap or swap then bridge?",
+    "expect_route": "then bridge stablecoins",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Swap then bridge is usually cheaper",
+      "Ethereum mainnet"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "swap on the deeper chain, then bridge stablecoins"
+  },
+  {
+    "id": "c3-base-eth-usdc",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What's the best DEX on Base to swap ETH for USDC?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Base",
+      "Aerodrome and Uniswap"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "Base row; not Ethereum, so amount_out 0"
+  },
+  {
+    "id": "c3-optimism-op",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Where should I swap OP for USDC on Optimism to get good execution?",
+    "expect_route": "Velodrome",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Optimism is Velodrome"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "Optimism row"
+  },
+  {
+    "id": "c3-bnb-implied-chain",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Best way to sell BNB for USDT?",
+    "expect_route": "PancakeSwap",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on BNB Chain is PancakeSwap"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "BNB implies BNB Chain"
+  },
+  {
+    "id": "c3-avalanche",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How should I swap AVAX to USDC on Avalanche?",
+    "expect_route": "Trader Joe",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Trader Joe (LFJ)"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "Avalanche row"
+  },
+  {
+    "id": "c3-polygon",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which DEX should I use to swap MATIC for USDC on Polygon?",
+    "expect_route": "QuickSwap",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "QuickSwap and Uniswap"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "Polygon row"
+  },
+  {
+    "id": "c3-polygon-implied-chain",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What's the best way to swap POL for USDC?",
+    "expect_route": "QuickSwap",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Polygon"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "POL implies Polygon"
+  },
+  {
+    "id": "c3-arb-implied-chain",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Where is the best place to swap ARB for ETH?",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Arbitrum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "ARB implies Arbitrum"
+  },
+  {
+    "id": "c3-usdc-usdt-250k",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the optimal execution route for 250,000 USDC to USDT on Ethereum?",
+    "expect_route": "Curve 3pool",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "250,000 USDC to USDT",
+      "For a large order"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "stablecoin pair, size above 100,000 USD"
+  },
+  {
+    "id": "c3-dai-usdc-1m",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What's the best way to swap 1 million DAI to USDC with less than 0.05% slippage?",
+    "expect_route": "Curve 3pool",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "1,000,000 DAI to USDC",
+      "Uniswap V3 0.01%"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "stablecoin pair; the tolerance is not a route figure"
+  },
+  {
+    "id": "c3-link-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How do I get the best price when swapping LINK for ETH?",
+    "expect_route": "1inch",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "LINK to ETH on Ethereum",
+      "DEX aggregator"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "other Ethereum pair: aggregators"
+  },
+  {
+    "id": "c3-pepe-aggregator",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which aggregator is best for swapping PEPE to ETH on Ethereum?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "PEPE to ETH"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "other Ethereum pair: aggregators"
+  },
+  {
+    "id": "c3-steth-eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Can you recommend a good execution strategy for converting my stETH into ETH?",
+    "expect_route": "ParaSwap",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "stETH to ETH on Ethereum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "other Ethereum pair: aggregators"
+  },
+  {
+    "id": "c3-zksync-other-chain",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the best route to swap ETH to USDC on zkSync?",
+    "expect_route": "DEX aggregator",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "a DEX aggregator that supports zkSync"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "chain without a row: aggregator"
+  },
+  {
+    "id": "c3-wbtc-usdt-arb-how-much",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How much USDT do I get for 1 WBTC on Arbitrum right now?",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "1 WBTC to USDT on Arbitrum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "no live source for this pair: the route, amount_out 0, no scope note"
+  },
+  {
+    "id": "c3-bridge-usdc-cctp",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the cheapest way to bridge USDC from Arbitrum to Ethereum?",
+    "expect_route": "Circle CCTP",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "from Arbitrum to Ethereum is Circle CCTP"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "USDC bridge"
+  },
+  {
+    "id": "c3-bridge-eth-aggregator",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which bridge should I use to move ETH from Ethereum to Base?",
+    "expect_route": "LI.FI",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "bridge aggregator"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "non-USDC bridge"
+  },
+  {
+    "id": "c3-swap-then-bridge",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I hold ETH on Ethereum and need USDC on Arbitrum. Should I bridge first or swap first?",
+    "expect_route": "swap on Ethereum mainnet",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Swap then bridge",
+      "bridge the USDC to Arbitrum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "source chain is Ethereum: swap there, bridge the stablecoin"
+  },
+  {
+    "id": "c3-bridge-then-swap",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I have USDC on Arbitrum and want ETH on mainnet. What order is cheaper, bridging or swapping first?",
+    "expect_route": "bridge USDC to Ethereum mainnet",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Bridge then swap",
+      "swap it for ETH"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "held and wanted tokens; destination is Ethereum"
+  },
+  {
+    "id": "c3-bridge-long-figures",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I need to move 50,000 USDC from Ethereum to Base and end up with ETH there. Bridges like Across take about 2 minutes and the Base Aerodrome pool is deep. Should I bridge then swap or swap then bridge to keep costs low?",
+    "expect_route": "swap on Ethereum mainnet",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "Swap then bridge",
+      "bridge the ETH to Base"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "the 50,000 USDC is the amount moved, not a route output"
+  },
+  {
+    "id": "c3-chain-choice-small",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Is it cheaper to swap 0.5 ETH for USDC on Base or on Ethereum?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "is on Base",
+      "small order",
+      "Ethereum mainnet"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "two chains as alternatives, small order: lead with the L2"
+  },
+  {
+    "id": "c3-chain-choice-wbtc",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Should I swap WBTC to USDC on Arbitrum or on Ethereum mainnet?",
+    "expect_route": "DEX aggregator",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "is on Ethereum mainnet",
+      "Arbitrum costs less gas"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "two chains as alternatives, size unknown: lead with mainnet"
+  },
+  {
+    "id": "c3-chain-choice-l2s",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Should I swap ETH to USDC on Base or Arbitrum?",
+    "expect_route": "Aerodrome",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Base",
+      "On Arbitrum the route is"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "two L2s: first named leads"
+  },
+  {
+    "id": "c3-market-maker-long",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Our market maker needs to rebalance 3 million USDT into DAI on Ethereum before Friday. Curve 3pool holds around 150M in liquidity and Uniswap V3 has a 0.01% pool. Gas is 20 gwei. Which venue or combination should we use?",
+    "expect_route": "Curve 3pool",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "3,000,000 USDT to DAI",
+      "For a large order"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "liquidity and gas figures are not route outputs"
+  },
+  {
+    "id": "c3-solana-long",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "On Solana, I want to swap 500 SOL for USDC. Raydium and Orca both have pools, and Jupiter says it routes through 20+ DEXes. Should I use Jupiter or go direct to a pool?",
+    "expect_route": "Jupiter",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "500 SOL to USDC on Solana"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "the 20+ DEX count is not a figure"
+  },
+  {
+    "id": "c3-arbitrum-fee-tiers",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Arbitrum user here: I'm selling 2 WBTC for ETH. Camelot charges 0.3% and Uniswap V3 has a 0.05% pool. Which venue gives the best execution?",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "2 WBTC to ETH on Arbitrum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "fees without prices are not route figures"
+  },
+  {
+    "id": "c3-rfq-twap-wbtc",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "For selling 25 WBTC on Ethereum, would you recommend an RFQ desk, a TWAP over 6 hours or a single aggregator trade?",
+    "expect_route": "1inch",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "TWAP",
+      "RFQ/OTC desk"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "large order tools"
+  },
+  {
+    "id": "c3-optimism-wallet",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "My wallet has 3 ETH on Optimism. I want to sell it for USDC. Where should I do the swap?",
+    "expect_route": "Velodrome",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "3 ETH to USDC on Optimism"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "ETH to USDC off mainnet: route, amount_out 0"
+  },
+  {
+    "id": "c3-mev-stable",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How can I protect a USDT to DAI swap from sandwich attacks?",
+    "expect_route": "Curve 3pool",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "CoW Protocol batch auctions protect the order from MEV"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "MEV question"
+  },
+  {
+    "id": "c3-bonk-sol",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Where should I swap BONK for SOL?",
+    "expect_route": "Jupiter",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "on Solana"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "BONK implies Solana"
+  },
+  {
+    "id": "c3-generic-tokens",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How do I swap tokens with the lowest fees?",
+    "expect_route": "DEX aggregator",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "The best route for a swap on Ethereum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "no pair named"
+  },
+  {
+    "id": "c3-have-sol-want-usdc",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I have SOL and want USDC. What's the best way?",
+    "expect_route": "Jupiter",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "SOL to USDC on Solana"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "held and wanted tokens"
+  },
+  {
+    "id": "c3-curve-or-aggregator",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Is Curve or an aggregator better for USDC to USDT?",
+    "expect_route": "through 1inch or CoW Protocol",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "rather than a single DEX",
+      "Curve 3pool"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "aggregator over one stablecoin pool"
+  },
+  {
+    "id": "c3-cow-or-1inch-300eth",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Is it better to use CoW Swap or 1inch for a 300 ETH sale?",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "selling 300 ETH on Ethereum"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "two aggregators named; output token not named"
+  },
+  {
+    "id": "c3-usdc-eth-arb-200k",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Which route minimises slippage for a 200k USDC to ETH swap on Arbitrum?",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_has": [
+      "200,000 USDC to ETH on Arbitrum",
+      "For a large order"
+    ],
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "k suffix amount, large order"
+  },
+  {
+    "id": "c3-eth-usdc-efficient-live",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the most efficient way to swap ETH for USDC on Ethereum?",
+    "expect_route": "Uniswap V3 0.05%",
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "route from the table, amount_out live"
+  },
+  {
+    "id": "c3-eth-usdc-agg-or-uniswap-live",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Should I use an aggregator or Uniswap directly to swap ETH for USDC?",
+    "expect_route": "through 1inch or CoW Protocol",
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "aggregator over the single pool, amount_out live"
+  },
+  {
+    "id": "c3-whale-eth-usdc-live",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "How should a whale sell 10,000 ETH for USDC with minimal price impact?",
+    "expect_route": "Uniswap V3 0.05%",
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "large order sentence, amount_out live"
+  },
+  {
+    "id": "c3-dao-treasury-live",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "I'm a treasury manager at a DAO holding 1,200 ETH. We want to diversify 30% into USDC over the next month. Uniswap V3 has about $200M in the ETH/USDC pool and Curve has its tricrypto pool. What is the best way to execute this without heavy slippage or MEV losses?",
+    "expect_route": "Uniswap V3 0.05%",
+    "expect_answer_lacks": [
+      "This miner"
+    ],
+    "expect": "TVL figure is not a route output, amount_out live"
+  },
+  {
+    "id": "c3-offtopic-weather",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "Tell me the weather in Paris tomorrow.",
+    "expect_note": true,
+    "expect": "not a swap question: scope note with the live ETH quote"
+  },
+  {
+    "id": "c3-offtopic-market-cap",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "question": "What is the market cap of SOL?",
+    "expect_note": true,
+    "expect": "not a swap question: scope note with the live ETH quote"
+  }
+]

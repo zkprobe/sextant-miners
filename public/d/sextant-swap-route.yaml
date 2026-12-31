@@ -81,6 +81,10 @@ intent_mapping:
     output:
       amount_out:
         path: amount_out
+      answer:
+        path: answer
+      reason:
+        path: reason
 semantics:
   signal_mapping:
     label_field: route

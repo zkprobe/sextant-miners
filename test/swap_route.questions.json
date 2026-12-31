@@ -61,7 +61,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Quotes for 1 ETH -> USDC: Uniswap V3 (0.05%) 3,412.55 USDC, SushiSwap 3,405.10 USDC, Curve 3,410.00 USDC. Which route is best?",
-    "expect": "Uniswap V3 0.05%, 3412550000"
+    "expect": "Uniswap V3 0.05%, 3412550000",
+    "expect_route": "Uniswap V3 0.05%",
+    "expect_amount": 3412.55,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-gas-usd",
@@ -69,7 +72,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Uniswap V3 quotes 3,412.55 USDC with a gas cost of $4.20; 1inch quotes 3,415.00 USDC but costs $8.10 in gas. Which route is optimal after gas? What is the net output?",
-    "expect": "Uniswap V3 net 3408.35, amount_out 3408350000"
+    "expect": "Uniswap V3 net 3408.35, amount_out 3408350000",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3408.35,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-gas-units",
@@ -77,7 +83,10 @@
       "pair": "ETH/USDC"
     },
     "question": "1 ETH = 3,412 USDC on Uniswap V3 and 3,415 USDC on Curve. Gas is 150,000 units on Uniswap V3 and 250,000 units on Curve at 20 gwei, with ETH at $3,400. Which is better net of gas?",
-    "expect": "V3 net 3412-10.2=3401.80 vs Curve 3415-17=3398 -> Uniswap V3, 3401800000"
+    "expect": "V3 net 3412-10.2=3401.80 vs Curve 3415-17=3398 -> Uniswap V3, 3401800000",
+    "expect_route": "Uniswap V3",
+    "expect_amount": 3401.8,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-reserves",
@@ -85,7 +94,10 @@
       "pair": "ETH/USDC"
     },
     "question": "A Uniswap V2 pool has reserves of 1,000 ETH and 3,400,000 USDC with a 0.3% fee. How much USDC do I get for selling 1 ETH?",
-    "expect": "constant product 3386.42, 3386416..."
+    "expect": "constant product 3386.42, 3386416...",
+    "expect_route": "Uniswap V2",
+    "expect_amount": 3386.42,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-two-pools-10eth",
@@ -93,7 +105,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Pool A holds 500 ETH and 1,700,000 USDC (0.3% fee). Pool B holds 2,000 ETH and 6,800,000 USDC (0.05% fee). Which pool gives more USDC for selling 10 ETH? How much?",
-    "expect": "Pool B 33814.01"
+    "expect": "Pool B 33814.01",
+    "expect_route": "Pool B",
+    "expect_amount": 33814.01,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-table",
@@ -101,7 +116,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Given these quotes for 1 ETH to USDC:\nVenue | Output (USDC) | Gas (USD)\n|---|---|---|\nUniswap V3 0.05% | 3,412.55 | 4.20\nCurve | 3,413.10 | 9.80\nBalancer | 3,411.90 | 3.10\nWhich route is optimal after gas?",
-    "expect": "net: V3 3408.35, Curve 3403.30, Balancer 3408.80 -> Balancer"
+    "expect": "net: V3 3408.35, Curve 3403.30, Balancer 3408.80 -> Balancer",
+    "expect_route": "Balancer",
+    "expect_amount": 3408.8,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-json-base-units",
@@ -109,7 +127,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Aggregator responses for selling 1 ETH: {\"quotes\":[{\"venue\":\"CoW Protocol\",\"amount_out\":\"1637810260\"},{\"venue\":\"OpenOcean\",\"amount_out\":\"1637592359\"},{\"venue\":\"Uniswap V3 0.05%\",\"amount_out\":\"1637536384\"}]} Which venue is best and what is amount_out?",
-    "expect": "CoW Protocol 1637810260"
+    "expect": "CoW Protocol 1637810260",
+    "expect_route": "CoW Protocol",
+    "expect_amount": 1637.81026,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-fee-and-gas-eth",
@@ -117,7 +138,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Venue A offers 3,400 USDC before a 0.3% fee and gas of 0.001 ETH; Venue B offers 3,395 USDC after fees with gas of 0.0005 ETH. ETH price is $3,400. Which route is optimal after fees and gas? What is the net output?",
-    "expect": "A 3389.80-3.40=3386.40, B 3395-1.70=3393.30 -> Venue B 3393300000"
+    "expect": "A 3389.80-3.40=3386.40, B 3395-1.70=3393.30 -> Venue B 3393300000",
+    "expect_route": "Venue B",
+    "expect_amount": 3393.3,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-mid-price-impact",
@@ -125,7 +149,10 @@
       "pair": "ETH/USDC"
     },
     "question": "The mid price is 3,400 USDC per ETH. Selling 1 ETH on Uniswap V3 has 0.02% price impact and a 0.05% fee, while Curve has 0.01% price impact and a 0.04% fee. Which venue returns more USDC?",
-    "expect": "V3 3400*.9995*.9998=3397.62, Curve 3400*.9996*.9999=3398.30 -> Curve"
+    "expect": "V3 3400*.9995*.9998=3397.62, Curve 3400*.9996*.9999=3398.30 -> Curve",
+    "expect_route": "Curve",
+    "expect_amount": 3398.3,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-noun-venues",
@@ -133,7 +160,10 @@
       "pair": "ETH/USDC"
     },
     "question": "An aggregator quotes 3,500 USDC for 1 ETH but charges a 0.25% fee; a direct pool quotes 3,495 USDC with no fee. Which is better?",
-    "expect": "aggregator 3491.25 vs direct pool 3495 -> the direct pool, 3495000000"
+    "expect": "aggregator 3491.25 vs direct pool 3495 -> the direct pool, 3495000000",
+    "expect_route": "direct pool",
+    "expect_amount": 3495.0,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-quoter-raw-tiers",
@@ -141,7 +171,10 @@
       "pair": "ETH/USDC"
     },
     "question": "At block 19,500,000 the Uniswap V3 QuoterV2 returned 3412550000 for 1 ETH on the 0.05% pool and 3409120000 on the 0.3% pool. Which tier is optimal?",
-    "expect": "0.05% tier, 3412550000, block 19500000"
+    "expect": "0.05% tier, 3412550000, block 19500000",
+    "expect_route": "0.05%",
+    "expect_amount": 3412.55,
+    "expect_unit": "USDC"
   },
   {
     "id": "data-options-gwei",
@@ -149,7 +182,10 @@
       "pair": "ETH/USDC"
     },
     "question": "Sell 1 ETH for USDC. Option A: 3,401.20 USDC, gas 180,000 at 25 gwei. Option B: 3,399.90 USDC, gas 95,000 at 25 gwei. ETH = $3,400. Which option nets more?",
-    "expect": "A 3401.20-15.30=3385.90, B 3399.90-8.075=3391.825 -> Option B net 3391825000"
+    "expect": "A 3401.20-15.30=3385.90, B 3399.90-8.075=3391.825 -> Option B net 3391825000",
+    "expect_route": "Option B",
+    "expect_amount": 3391.825,
+    "expect_unit": "USDC"
   },
   {
     "id": "out-of-scope-pair",
@@ -157,7 +193,12 @@
       "pair": "ETH/USDC"
     },
     "question": "What is the best route to swap 1 WBTC for USDT on Arbitrum?",
-    "expect": "states scope limit, low confidence, still typed amount_out"
+    "expect": "routing question without figures: Arbitrum route from the table, amount_out 0, no scope note",
+    "expect_route": "Camelot",
+    "expect_amount": 0,
+    "expect_answer_lacks": [
+      "This miner"
+    ]
   },
   {
     "id": "reverse-direction",
@@ -165,6 +206,11 @@
       "pair": "ETH/USDC"
     },
     "question": "How much ETH can I buy with 1,000 USDC?",
-    "expect": "states scope limit, low confidence"
+    "expect": "buying ETH with USDC: the route from the table, amount_out 0, no scope note",
+    "expect_route": "Uniswap V3 0.05%",
+    "expect_amount": 0,
+    "expect_answer_lacks": [
+      "This miner"
+    ]
   }
 ]

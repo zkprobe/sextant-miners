@@ -5,7 +5,7 @@
   "intent": "HOTEL_AVAILABILITY_GENERAL",
   "route": "/stay-rates",
   "url": "https://sextant-miners.vercel.app/d/sextant-stay-rates.yaml",
-  "sha256": "b08b25f1dfba0633bdb001de47cf5d3196ae6a960a3f86262bb729598fd7a95b"
+  "sha256": "4985e65ff2aa576a56b9f78c092abc11bb14845d55c02af20b89aab79f9e1b71"
  },
  {
   "registration_id": 6969,
@@ -13,7 +13,7 @@
   "intent": "HOTEL_AVAILABILITY_GENERAL",
   "route": "/night-audit",
   "url": "https://sextant-miners.vercel.app/d/sextant-night-audit.yaml",
-  "sha256": "b866808d22c157f3563e74e5080800933dbbfbe9f944b1ada4c6407966440bce"
+  "sha256": "6ed8d7f68dd4b8c10ff03a68150d0b0c828227416de1272ea57d55644a9e55f8"
  },
  {
   "registration_id": 6731,
@@ -29,7 +29,7 @@
   "intent": "RETURN_POLICY_VERIFY_GENERAL",
   "route": "/return-terms",
   "url": "https://sextant-miners.vercel.app/d/sextant-return-terms.yaml",
-  "sha256": "69bead5212753d0e2deb72a94d3439a0d1ed7379ab552fadc0ec7b9cd9bb5796"
+  "sha256": "884842ed61e97c05dfe8347d33a2416278d121de39fdcfd86c9883757b1b25ac"
  },
  {
   "registration_id": 6970,
@@ -37,7 +37,7 @@
   "intent": "RETURN_POLICY_VERIFY_GENERAL",
   "route": "/return-archive",
   "url": "https://sextant-miners.vercel.app/d/sextant-return-archive.yaml",
-  "sha256": "4b76a0eaa4ec13e22fa863638277c932791fad08fc21c8a9ab512332f6710b12"
+  "sha256": "1f22d34870d1ecaea7ecc139bb5b64f35575ca73c10760df977f9e5223a8902e"
  },
  {
   "registration_id": 6829,
@@ -45,7 +45,7 @@
   "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
   "route": "/swap-route",
   "url": "https://sextant-miners.vercel.app/d/sextant-swap-route.yaml",
-  "sha256": "6ada3f3a6c4604a4bd03f460605db225ac69b8344b94d7ee7ec35c34a5308e1c"
+  "sha256": "e05fef9fc9f70b5364745a3528c47a01ad7bbe37aec381b776c8aea42ecba36a"
  },
  {
   "registration_id": 6851,

@@ -1,0 +1,1977 @@
+[
+ {
+  "kind": "prose",
+  "q": "Is Pine Ridge Cabins in Elk Hollow available for 2 nights from 12 March 2025? The property has 3 rooms left on 12 March and is sold out on 13 March.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rates_line",
+  "q": "Hotel de Ville, Marbonne. Rates: Mar 12 $140, Mar 13 no availability. Can a guest book Mar 12 to Mar 14, 2025?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rates_line",
+  "q": "Calculate the lowest nightly rate at Hotel de Ville, Marbonne, for Mar 12 to Mar 14, 2025. Rates: Mar 12 $140, Mar 13 $150, Mar 14 no availability.",
+  "expect": {
+   "available": true,
+   "price_per_night": 140,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "channels",
+  "q": "Recorded search for the Saltmarsh Inn, Port Elwen, 2025-06-02 to 2025-06-04 (2 nights): Booking.com - sold out; Expedia - sold out; Agoda - $189 per night; Hotels.com - $201 per night. Is the stay available and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 189
+  }
+ },
+ {
+  "kind": "json",
+  "q": "Using the snapshot below, determine whether the Copperleaf Hotel can be booked for 1 night on 2024-11-08.\n{\"hotel\": \"Copperleaf Hotel\", \"check_in\": \"2024-11-08\", \"nights\": 1, \"offers\": [{\"channel\": \"Booking.com\", \"price\": null, \"status\": \"sold_out\"}, {\"channel\": \"Expedia\", \"price\": null, \"status\": \"unavailable\"}]}",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "json",
+  "q": "Compute whether a 3-night stay from 2025-09-10 is possible at Larkspur Suites and give the lowest nightly rate. Inventory: {\"inventory\": [{\"date\": \"2025-09-10\", \"rooms_left\": 4, \"rate\": 120}, {\"date\": \"2025-09-11\", \"rooms_left\": 2, \"rate\": 125}, {\"date\": \"2025-09-12\", \"rooms_left\": 1, \"rate\": 118}], \"currency\": \"USD\"}",
+  "expect": {
+   "available": true,
+   "price_per_night": 118,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "json",
+  "q": "Availability feed for Hotel Quillon (Varenne): {\"2025-04-18\": {\"available\": 2, \"price\": 99}, \"2025-04-19\": {\"available\": 0, \"price\": 99}}. Can I stay 2 nights from April 18, 2025?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "yaml",
+  "q": "Calculate the lowest nightly rate for a 2-night stay at Birchwood Lodge from 2025-02-14, using this extract:\nhotel: Birchwood Lodge\ncity: Fernvale\nnights:\n  - date: 2025-02-14\n    status: open\n    rooms: 2\n    rate: 210\n  - date: 2025-02-15\n    status: open\n    rooms: 1\n    rate: 245\ncurrency: USD",
+  "expect": {
+   "available": true,
+   "price_per_night": 210,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "yaml",
+  "q": "Is the Tidewater Motel available 2025-07-03 to 2025-07-06?\n2025-07-03:\n  rooms_available: 5\n  price: USD 89\n2025-07-04:\n  rooms_available: 0\n  note: sold out (holiday)\n2025-07-05:\n  rooms_available: 3\n  price: USD 95",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "markdown_room_types",
+  "q": "Given the availability below for the Old Mill Hotel, Ashby Cross, for the night of 21 June 2025, is any room bookable and what is the cheapest rate?\n| Room type | Status | Rate |\n|---|---|---|\n| Standard Double | Sold out | - |\n| Superior King | 2 left | £165 |\n| Junior Suite | 1 left | £240 |",
+  "expect": {
+   "available": true,
+   "price_per_night": 165,
+   "currency": "GBP"
+  }
+ },
+ {
+  "kind": "csv",
+  "q": "night,inventory,price_eur\n2025-10-01,3,140\n2025-10-02,0,140\nCheck if Hotel Sorrel in Vianne can take a guest from 2025-10-01 to 2025-10-03.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "booking_engine",
+  "q": "The booking engine for Cliffside Haven replied: \"Sorry, there are no rooms available for your selected dates (2025-08-05 to 2025-08-07).\" Is the hotel available for that stay?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "booking_engine",
+  "q": "We queried the Lantern House booking engine for 3 nights from 2025-05-20 and it replied \"Good news: your dates are available. Total price: EUR 465 for 3 nights.\" Is the stay available and what is the nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 155,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "recorded_past",
+  "q": "On 2 January 2024 a search on Kayak for the Bluewater Motel, Hobartsville, for 10 to 12 January 2024 returned 4 offers from AUD 129 per night. Was the motel available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 129,
+   "currency": "AUD"
+  }
+ },
+ {
+  "kind": "policy",
+  "q": "The Lakeside Lodge requires a minimum stay of 3 nights for arrivals on Friday. A guest wants to arrive Friday 13 June 2025 for 2 nights. Determine whether the booking can be made.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "policy",
+  "q": "Policy at Hotel Meridiana Verde: closed to arrival on Sundays, minimum stay 2 nights. Can a guest arrive on Sunday 2025-08-10 for 3 nights?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "policy",
+  "q": "Policy at Hotel Meridiana Verde: closed to arrival on Sundays, minimum stay 2 nights. Can a guest arrive on Monday 2025-08-11 for 3 nights?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "total",
+  "q": "Quote for the Ember Hotel, Calder Falls: 4 nights from 2025-11-03, total USD 520, rooms available. Is it available and what is the price per night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 130,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "room_type_asked",
+  "q": "At the Harbour Light Inn on 2025-04-04 (1 night): Standard room sold out, Deluxe room 1 left at $180. Is a Standard room available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "imperative",
+  "q": "Compute whether Brightwater has a room on 2025-05-01 for one night. Inventory: 2025-05-01: 0 rooms, stop-sell.",
+  "expect": {
+   "available": false,
+   "hotel": "Brightwater",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "imperative",
+  "q": "Calculate the lowest nightly rate at the Gilded Fern Hotel for 2025-03-08 to 2025-03-10. Rates: 2025-03-08 $175, 2025-03-09 $160.",
+  "expect": {
+   "available": true,
+   "price_per_night": 160,
+   "hotel": "Gilded Fern Hotel"
+  }
+ },
+ {
+  "kind": "options",
+  "q": "Two properties were checked for the night of 14 May 2025. Option A: Hotel Alder, sold out. Option B: Hotel Birch, 2 rooms at $110. Is Hotel Birch available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 110,
+   "hotel": "Hotel Birch"
+  }
+ },
+ {
+  "kind": "wrong_params",
+  "q": "Is the Marlow Grange available for 2 nights from 2025-09-19? Recorded search: Booking.com £140, Expedia £138.",
+  "params": {
+   "hotel": "B",
+   "check_in": "2023-01-01",
+   "nights": "5"
+  },
+  "expect": {
+   "available": true,
+   "price_per_night": 138,
+   "currency": "GBP",
+   "hotel": "Marlow Grange",
+   "check_in": "2025-09-19",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "no_dates",
+  "q": "The Thornfield Arms shows 'No rooms available' for the requested night. Can the guest book?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "wording",
+  "q": "Was the Driftwood Cottage in Port Vela sold out on 2024-08-15?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  },
+  "note": "past date and no data: the answer rests on the question's wording"
+ },
+ {
+  "kind": "prose_past",
+  "q": "A guest asked on 2024-12-01 about Fox Hollow Inn, Wrenford, for 24 to 26 December 2024. The inn had 2 rooms left on 24 December at $199 and 1 room left on 25 December at $219. Was the stay bookable?",
+  "expect": {
+   "available": true
+  },
+  "expect_routes": {
+   "stay-rates": {
+    "price_per_night": 209
+   },
+   "night-audit": {
+    "price_per_night": 199
+   }
+  }
+ },
+ {
+  "kind": "channel_manager",
+  "q": "Channel manager extract for the Pinecrest Hotel, Lodgeport:\n| Date | Channel | Avail | Rate |\n|---|---|---|---|\n| 2025-03-12 | Booking.com | 2 | CAD 210 |\n| 2025-03-12 | Expedia | 2 | CAD 215 |\n| 2025-03-13 | Booking.com | 0 | closed |\n| 2025-03-13 | Expedia | 1 | CAD 230 |\nIs a 2-night stay from 2025-03-12 available?",
+  "expect": {
+   "available": true
+  },
+  "note": "Expedia sells both nights",
+  "expect_routes": {
+   "stay-rates": {
+    "price_per_night": 222.5
+   },
+   "night-audit": {
+    "price_per_night": 215
+   }
+  }
+ },
+ {
+  "kind": "channel_manager",
+  "q": "Channel manager extract, Pinecrest Hotel (Lodgeport):\n2025-03-12 | Booking.com | 2 | CAD 210\n2025-03-12 | Expedia | 2 | CAD 215\n2025-03-13 | Booking.com | 0 | closed\n2025-03-13 | Expedia | 0 | closed\nIs a 2-night stay from 2025-03-12 available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "pivot",
+  "q": "Is the Wren and Willow Inn available for 2 nights from 6 May 2025 in a Deluxe room?\n| Room | 6 May | 7 May | 8 May |\n|---|---|---|---|\n| Classic | 1 | 0 | 2 |\n| Deluxe | 2 | 1 | 0 |",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "pivot",
+  "q": "Is the Wren and Willow Inn available for 3 nights from 6 May 2025?\n| Room | 6 May | 7 May | 8 May |\n|---|---|---|---|\n| Classic | 1 | 0 | 2 |\n| Deluxe | 2 | 1 | 0 |",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  },
+  "note": "no single room type is open on all three nights"
+ },
+ {
+  "kind": "allotment",
+  "q": "Group block at the Sandpiper Resort, Coral Key: allotment of 20 rooms for 2025-10-17, 18 already picked up. The planner needs 3 more rooms for 1 night on 2025-10-17. Can they be booked?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rooms_requested",
+  "q": "The Ivy Gate Hotel has 4 rooms left on 2025-02-20. A family needs 2 rooms for that night. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "foreign_word",
+  "q": "Hotel du Lac Bleu availability: 3 May 2025: complet; 4 May 2025: 2 rooms, EUR 88. Can I book the night of 3 May 2025?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "statement_tonight",
+  "q": "The front desk of the Rowan Tree Inn confirmed there are 2 rooms left for tonight at $129. Does the inn have availability?",
+  "expect": {
+   "available": true,
+   "price_per_night": 129
+  }
+ },
+ {
+  "kind": "wording",
+  "q": "Is the Quartz Canyon Lodge in Mirefield available on 2027-03-14 for 2 nights?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  },
+  "note": "fictional hotel, no data: wording fallback after the live lookup finds nothing"
+ },
+ {
+  "kind": "wording",
+  "q": "Is Larchmere Cabins, Elkford Springs fully booked on 2027-02-14?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  },
+  "note": "fictional hotel, no data: wording fallback"
+ },
+ {
+  "kind": "snapshot_weekdays",
+  "q": "Using the snapshot below, determine whether the Harrow Point Hotel can be booked for 2 nights from 2024-06-07.\nSnapshot taken 2024-05-30:\nFri 7 Jun: 3 rooms, $150\nSat 8 Jun: 1 room, $175\nSun 9 Jun: sold out",
+  "expect": {
+   "available": true
+  },
+  "expect_routes": {
+   "stay-rates": {
+    "price_per_night": 162.5
+   },
+   "night-audit": {
+    "price_per_night": 150
+   }
+  }
+ },
+ {
+  "kind": "booking_engine",
+  "q": "Check whether Hotel Calloway can host 2 guests on 2025-12-30 for 1 night. The booking engine returned: ERROR NO_AVAILABILITY (code 409).",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "closure_range",
+  "q": "Verify if the Marigold Residency in Kestrel Bay is open for booking between 2025-01-04 and 2025-01-06. The hotel is closed for renovation from 2025-01-01 to 2025-01-15.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "policy",
+  "q": "At the Foxglove Inn a 2-night minimum applies on Saturday nights. Is a 1-night stay on Saturday 2025-07-12 possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "policy",
+  "q": "Cedar Point Hostel has a maximum stay of 5 nights. Can a guest stay 7 nights from 2025-04-01?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "imperative",
+  "q": "Assume the Westerly Hotel has 0 rooms on 2025-08-01 and 6 rooms on 2025-08-02. Suppose a guest wants a 1-night stay on 2025-08-02. Is it available?",
+  "expect": {
+   "available": true,
+   "hotel": "Westerly Hotel",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "options",
+  "q": "Given that Hotel B reports 'sold out' for 2025-05-09 and Hotel C has 3 rooms that night, can a guest book Hotel B for the night of 2025-05-09?",
+  "expect": {
+   "available": false,
+   "hotel": "Hotel B",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "stay_csv",
+  "q": "check_in,check_out,status,total_usd\n2025-03-03,2025-03-06,available,435\nWhat is the per-night price at the Elmstead Hotel for this stay, and is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 145,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "recorded_past",
+  "q": "A recorded search on 2025-01-10 showed the Silverbirch Lodge as 'Fully booked' for 2025-01-17 to 2025-01-19. Is the lodge available for that stay?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rates_line",
+  "q": "Rates for Ostara House: 2025-06-20 €120 | 2025-06-21 n/a | 2025-06-22 €130. Is a 2-night stay from 2025-06-20 bookable?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "statement_rule",
+  "q": "The search on 2025-02-01 showed 3 rooms left at the Kingfisher Hotel for 2025-02-14, but the hotel has a 2-night minimum stay that weekend. Can a guest book only the night of 2025-02-14?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "room_types_total",
+  "q": "For 2 nights from 2025-09-05 the Larchmont Hotel quotes: Queen room USD 360 total, King room USD 420 total, Suite sold out. What is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 180,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "snapshot_zero",
+  "q": "Inventory snapshot for the Saffron Court, 2025-04-10: 0 rooms available. Is the hotel available that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "policy_table",
+  "q": "Determine whether the Bluebell Guesthouse can be booked for 3 nights from 2026-03-02 given: Mar 2: 1 room; Mar 3: 1 room; Mar 4: 1 room; closed to departure on Thursdays.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  },
+  "note": "check-out 2026-03-05 is a Thursday"
+ },
+ {
+  "kind": "no_name",
+  "q": "Compute whether the stay is available: 2025-03-01: 2 rooms; 2025-03-02: stop-sell. Stay: 2025-03-01, 2 nights.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "label_block",
+  "q": "Property: Juniper Hollow B&B\nArrival: 2025-10-10\nNights: 2\nAvailability: 10 Oct - 1 room ($95); 11 Oct - 1 room ($95)\nIs the stay available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 95,
+   "hotel": "Juniper Hollow B&B"
+  }
+ },
+ {
+  "kind": "python_dict",
+  "q": "Determine availability for the Corran Bay Hotel on 2025-05-15 for 1 night from this API reply: {'hotel': 'Corran Bay Hotel', 'date': '2025-05-15', 'rooms_left': 0, 'status': 'SOLD_OUT'}",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "json_stay",
+  "q": "Based on this booking engine response, is the Fernhill Hotel available and what is the nightly rate? {\"property\": \"Fernhill Hotel\", \"arrival\": \"2024-09-14\", \"departure\": \"2024-09-16\", \"available\": true, \"total\": 300, \"currency\": \"GBP\"}",
+  "expect": {
+   "available": true,
+   "price_per_night": 150,
+   "currency": "GBP",
+   "check_in": "2024-09-14",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "channels",
+  "q": "Hotel de Ville, Saint-Orlan: recorded search for 2027-04-10 to 2027-04-12 shows Booking.com EUR 132, Expedia EUR 129, Trip.com no rooms. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 129,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "answer_choices",
+  "q": "Is the Amberwood Inn available on 2025-11-20 for 1 night given 'Rooms left: 0' on its booking page? A) Yes B) No",
+  "expect": {
+   "available": false,
+   "hotel": "Amberwood Inn",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "wrong_params",
+  "q": "Hotel Solenne (Port Avril) shows 2 rooms at €95 on 2025-06-14. Is the night of 2025-06-14 available?",
+  "params": {
+   "hotel": "Option A",
+   "check_in": "2025-06-15",
+   "nights": "3"
+  },
+  "expect": {
+   "available": true,
+   "price_per_night": 95,
+   "check_in": "2025-06-14",
+   "nights": 1,
+   "hotel": "Hotel Solenne"
+  }
+ },
+ {
+  "kind": "prose_no_date",
+  "q": "According to its website, the Moorgate Lodge has availability for the requested weekend at £120 per night. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 120,
+   "currency": "GBP"
+  }
+ },
+ {
+  "kind": "yaml_room_types",
+  "q": "Using this extract, can a guest book a Twin room at the Hollins Court for 2025-03-21 (1 night)?\nrooms:\n  - type: Double\n    available: 3\n    rate: 99\n  - type: Twin\n    available: 0\n    rate: 89",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "waitlist",
+  "q": "The Quayside Hotel offers waitlist only for 2025-08-22. Can a guest book that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "prose",
+  "q": "Can I book the Hawthorn Rest for 2 nights from 2025-05-02? The hotel has rooms on 2 May at £85 and on 3 May at £85.",
+  "expect": {
+   "available": true,
+   "price_per_night": 85
+  }
+ },
+ {
+  "kind": "table",
+  "q": "Using the rate grid below, can the Oakhaven Lodge sell a three-night stay starting 2025-11-14?\nDate | Avail | BAR\n2025-11-14 | 2 | 180\n2025-11-15 | 1 | 195\n2025-11-16 | 0 | -",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "Brookside Inn, Tallow Creek. Availability check run on 3 Feb 2025 for check-in 14 Feb 2025, check-out 16 Feb 2025: result 'Rooms available - from $159/night'. Is there availability?",
+  "expect": {
+   "available": true,
+   "price_per_night": 159
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "The Larkhill Hotel reports: 'We regret that we are fully committed on the evening of 9 March 2025.' Can a room be reserved for that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "pipes",
+  "q": "Inventory for Copper Kettle Inn: Fri 5 Sep: 4 | Sat 6 Sep: 0 | Sun 7 Sep: 3. Two nights from Friday 5 September 2025?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "json",
+  "q": "Determine if the Pebble Cove Hotel can be booked 2025-04-01 to 2025-04-03. Feed: {\"nights\": [{\"night\": \"2025-04-01\", \"open\": true, \"price\": 140}, {\"night\": \"2025-04-02\", \"open\": false}]}",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "kv",
+  "q": "Given rooms_left=0 for 2025-07-19 at the Sandstone Inn, determine if one night on 2025-07-19 can be booked.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "cta",
+  "q": "Hotel Verbena: the 12 April 2025 night is closed to arrival. A guest arriving 11 April 2025 for 3 nights, is it bookable?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "kv",
+  "q": "Look at this availability response for the Fairhaven Suites: status=AVAILABLE; nights=2; total_price=EUR 410; check_in=2025-06-06. Is the hotel available and what is the per night price?",
+  "expect": {
+   "available": true,
+   "price_per_night": 205
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "Our records show that on 2024-10-31 the Raven Hill Hotel had no vacancies. Was a room available that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "room_types",
+  "q": "Pricing for the Bayleaf Guesthouse, 2-night stay arriving 2025-05-09: Standard Double £75/night (sold out), Garden Room £92/night (available). What is the cheapest available nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 92
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "Is there space at the Thistledown B&B on 2025-09-27? The owner said they are booked solid that weekend.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "channels",
+  "q": "Determine whether the Elmwood Hotel can be booked for 2025-03-15 to 2025-03-17 using these channel results: Booking.com: no availability; Expedia: no availability; Hotel website: £145 per night.",
+  "expect": {
+   "available": true,
+   "price_per_night": 145
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "Snapshot of the Cobalt Hotel booking page on 2025-01-05 for 1 night on 2025-01-10: 'Last room! £210'. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 210
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "A recorded Xotelo search for Hotel Belmare: chk_in 2025-04-11, chk_out 2025-04-13, rates: [] (no offers). Was it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rule",
+  "q": "Suppose the Granite Peak Lodge has stop-sell on every Saturday in March 2025. Can a guest stay 2025-03-14 to 2025-03-16?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "total",
+  "q": "For the Halcyon Inn, how much per night would 2 nights from 2025-12-05 cost if the quote was USD 398 total?",
+  "expect": {
+   "available": true,
+   "price_per_night": 199
+  }
+ },
+ {
+  "kind": "statement",
+  "q": "Mapleview Hotel (Pinecrest Falls) check 2025-02-08 for 1 night: availability = none.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rows",
+  "q": "Hotel Ardent's channel manager shows CTA on 2025-10-03 and MLOS 2 on 2025-10-04. Can I arrive 2025-10-04 for one night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "multi_table",
+  "q": "| Hotel | Date | Rooms |\n|---|---|---|\n| Alpha Inn | 2025-05-01 | 0 |\n| Beta Lodge | 2025-05-01 | 4 |\nIs Beta Lodge available on 2025-05-01?",
+  "expect": {
+   "available": true,
+   "hotel": "Beta Lodge",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "holiday",
+  "q": "Was the Oriel Hotel in Castlebar bookable for New Year's Eve 2024? Its site displayed 'Sold out' on that date.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "lowercase",
+  "q": "is the blue door inn free on 2025-06-01? inventory shows 2 rooms.",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "wording",
+  "q": "Was the Ritz London available on 2024-05-01?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "multi_prose",
+  "q": "Compare: the Harbor Rest has 0 rooms on 2025-07-04, while the Quay House has 5 rooms that night. Is the Quay House available on 2025-07-04?",
+  "expect": {
+   "available": true,
+   "hotel": "Quay House",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "min_stay_table",
+  "q": "Calculate whether a 1-night stay on 2025-12-24 works at the Snowberry Chalet:\n| Night | Rooms | Min stay |\n|---|---|---|\n| 2025-12-24 | 3 | 3 |\n| 2025-12-25 | 3 | 3 |",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "numbered_nights",
+  "q": "Fenwick Arms, stay of 3 nights from 2025-02-01. Night 1: available at £80. Night 2: available at £80. Night 3: sold out. Can the stay be booked?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "aligned",
+  "q": "Our PMS export for the Kestrel Lodge (Hartwell) is below. Arrival 2025-08-14, departure 2025-08-17, 1 room.\nDATE         AVAIL   RATE\n2025-08-14   3       $129\n2025-08-15   2       $139\n2025-08-16   0       --\nIs the reservation possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "email",
+  "q": "Hotel Lindqvist told us by email: 'Unfortunately we have no rooms left for 22-24 November 2024.' Did the hotel have availability?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "totals",
+  "q": "Rates returned for the Orchard House Hotel (3 nights from 2025-04-18): Booking.com £510 total; Expedia £495 total; Agoda £530 total. Which is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 165
+  }
+ },
+ {
+  "kind": "weekday_rows",
+  "q": "Given the following availability for the Seabright Motel: Monday available, Tuesday available, Wednesday sold out. Can a guest stay Monday 2025-06-02 to Wednesday 2025-06-04?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "status",
+  "q": "Is the Gull's Nest Inn available on 2025-08-30? Status: CLOSED.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "block",
+  "q": "The Marlowe Hotel had 12 rooms in its block for 2025-09-12; 12 were reserved. Can a 13th attendee get a room that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "weekday_rates",
+  "q": "Calculate the total and nightly price at the Fernbrook Inn for 2025-10-03 to 2025-10-05 with rates of $110 on Friday and $135 on Saturday.",
+  "expect": {
+   "available": true
+  },
+  "expect_routes": {
+   "stay-rates": {
+    "price_per_night": 122.5
+   },
+   "night-audit": {
+    "price_per_night": 110
+   }
+  }
+ },
+ {
+  "kind": "bullets",
+  "q": "Availability (Hotel Quartzite):\n- 2025-03-01: yes\n- 2025-03-02: no\nCan I stay two nights from 2025-03-01?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rooms_needed",
+  "q": "Determine whether Lodge 9 can host 4 guests in 2 rooms on 2025-07-07 for 1 night. Inventory: 1 room available.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "nested_json",
+  "q": "{\"property\":\"Saltbox Inn\",\"availability\":[{\"date\":\"2025-05-23\",\"status\":\"OPEN\",\"rate\":{\"amount\":145,\"currency\":\"USD\"}},{\"date\":\"2025-05-24\",\"status\":\"OPEN\",\"rate\":{\"amount\":160,\"currency\":\"USD\"}}]} Is a 2-night stay from 2025-05-23 available and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 145
+  }
+ },
+ {
+  "kind": "min_stay",
+  "q": "The Pinewood Retreat requires a minimum of 2 nights. Guest wants Saturday 2025-08-16 only. Possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "closure_md",
+  "q": "Is the Oak & Ivy Hotel open on 2025-12-25? The hotel is closed from December 24 to December 26 for the holidays.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "log",
+  "q": "Check this booking engine log for the Wharf Hotel: request 2025-05-10/2025-05-12 -> response code 200, 'rooms': 3, 'price_per_night': 99.",
+  "expect": {
+   "available": true,
+   "price_per_night": 99
+  }
+ },
+ {
+  "kind": "room_list",
+  "q": "Compute the cheapest nightly rate at the Hillcrest Manor across these options for 2025-09-01 (1 night): Classic Room - $150; Deluxe Room - $190; Suite - unavailable.",
+  "expect": {
+   "available": true,
+   "price_per_night": 150
+  }
+ },
+ {
+  "kind": "banners",
+  "q": "Snapshot (2024-11-02) for the Cove Hotel, stay 2024-11-15 for 2 nights: Booking.com shows 'You missed it! Sold out'; Expedia shows 'We are sold out'. Was it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "counts_prose",
+  "q": "The Tamarind Hotel has 5 rooms available on 2025-02-10, 0 on 2025-02-11 and 3 on 2025-02-12. Can I book 3 nights from 2025-02-10?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "sign",
+  "q": "Answer yes or no: is there any vacancy at the Blue Heron Motel for the night of 2025-06-21? The sign said 'NO VACANCY'.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "occupied",
+  "q": "Assess availability at Villa Serena for 2025-08-01 to 2025-08-08 (7 nights). The villa is already booked from 2025-08-05 to 2025-08-10.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "pipe_rows",
+  "q": "Using the extract below, is the Harbour Lights B&B bookable for 2 nights from 2025-04-25?\nApr 25 | 1 left | £95\nApr 26 | 1 left | £95\nApr 27 | sold out",
+  "expect": {
+   "available": true,
+   "price_per_night": 95
+  }
+ },
+ {
+  "kind": "slash_rates",
+  "q": "Fern Valley Lodge rates (CAD): May 1 189 / May 2 199 / May 3 n/a. Determine the lowest nightly rate for May 1-3, 2025.",
+  "expect": {
+   "available": true,
+   "price_per_night": 189
+  }
+ },
+ {
+  "kind": "wording",
+  "q": "Is the Hotel Aster in Brindle available for 3 nights from 2026-01-15?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "cta_weekday",
+  "q": "Ridgeway Inn — arrival 2025-03-28 (Fri), 2 nights. Restriction: closed to arrival on Fridays. Can the booking go through?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "calendar",
+  "q": "The availability calendar for the Juniper Hotel marks 2025-10-10 and 2025-10-11 in red (sold out). Is 2025-10-10 to 2025-10-12 available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "equals",
+  "q": "Rooms remaining at the Starling Hotel: 2025-06-05 = 2, 2025-06-06 = 2. Can a party book 2 rooms for both nights from 2025-06-05?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "hotel_site",
+  "q": "What is the nightly price at Hotel Mirabelle for 2025-11-11 (1 night) if Trip.com lists EUR 120 and the hotel site lists EUR 115?",
+  "expect": {
+   "available": true,
+   "price_per_night": 115
+  }
+ },
+ {
+  "kind": "letter_name",
+  "q": "Compute the availability verdict for Hotel C given: Hotel C – 2025-04-02: 1 room; 2025-04-03: 1 room. Stay: 2 nights from 2025-04-02.",
+  "expect": {
+   "available": true,
+   "hotel": "Hotel C",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "engine_json",
+  "q": "Calculate whether the guest can stay at Moonrise Hostel for 2 nights from 2025-02-21. Booking engine: {\"error\": \"MIN_LOS_NOT_MET\", \"min_los\": 3, \"requested_los\": 2}",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "recorded_past",
+  "q": "Using the recorded search from 2024-03-02, determine if the Pelican Point Resort had rooms for 2024-03-09 to 2024-03-11. Search output: 7 providers, best price $212.",
+  "expect": {
+   "available": true,
+   "price_per_night": 212
+  }
+ },
+ {
+  "kind": "french",
+  "q": "Check: Hotel Emeraude, Quai Ouest, nuit du 14/07/2025, réponse du moteur: complet.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "stop_channels",
+  "q": "Based on the channel manager, is Alder Creek Lodge open for 2025-01-31 (1 night)? Expedia: stop sell. Booking.com: stop sell. Direct: stop sell.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "response",
+  "q": "Verify availability at the Tern Hotel for 2 adults, 2025-05-17 to 2025-05-19. Response: 'Available: 2 rooms at EUR 140 per night'.",
+  "expect": {
+   "available": true,
+   "price_per_night": 140
+  }
+ },
+ {
+  "kind": "options_no_noun",
+  "q": "Option A: The Linden (sold out). Option B: The Birchley (3 rooms, $99). Is The Linden available on 2025-02-02?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "suppose_letter",
+  "q": "Suppose Hotel D has 0 rooms left on 2025-06-30. Determine if one night on 2025-06-30 can be sold.",
+  "expect": {
+   "available": false,
+   "hotel": "Hotel D",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "stop_range",
+  "q": "Assume the following stop-sell calendar for Brackenridge Inn: stop-sell 2025-12-20 through 2025-12-27. Is 2025-12-19 to 2025-12-21 bookable?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "min_month",
+  "q": "Given that the minimum stay at the Cliffside Villas is 4 nights in July, is a 3-night stay from 2025-07-10 possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "results",
+  "q": "What was the lowest rate found for the Rosemont Hotel on 2024-02-14 (1 night)? Results: Hotels.com $289, Priceline $275, Orbitz $281.",
+  "expect": {
+   "available": true,
+   "price_per_night": 275
+  }
+ },
+ {
+  "kind": "kv_commas",
+  "q": "Is the Larch Inn available? Data: date=2025-09-09, rooms=0.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "fenced_json",
+  "q": "Hotel Nove (Pradera): ```json\n{\"date\": \"2025-03-03\", \"available\": true, \"price\": 88}\n```\nCan I book 2025-03-03?",
+  "expect": {
+   "available": true,
+   "price_per_night": 88
+  }
+ },
+ {
+  "kind": "night_of",
+  "q": "Night audit for The Hollow Inn, 2025-11-01 to 2025-11-04. Night of Nov 1: 2 rooms. Night of Nov 2: 2 rooms. Night of Nov 3: no rooms.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "dash_counts",
+  "q": "Determine if the Ashgrove Hotel can be booked from 2025-10-20 for 2 nights. Rooms available: 20 Oct - 4, 21 Oct - 4.",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "assess_quote",
+  "q": "Assess: 'Sorry, the Kingsbridge Hotel is fully booked on your dates (Aug 8-10, 2025).' Is the hotel available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "week_total",
+  "q": "The Pemberton Hotel quoted £560 for a week starting 2025-04-05. Is it available and what is the nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 80
+  }
+ },
+ {
+  "kind": "wording",
+  "q": "Is the Starlight Motel in Ridgeview available tonight?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "rooms_needed",
+  "q": "Compute whether a 2-room booking is possible at the Granary Hotel on 2025-08-08: inventory 1.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "two_hotels",
+  "q": "Hotel F availability (2025-01-15): AVAILABLE. Hotel G availability (2025-01-15): SOLD OUT. Can I book Hotel G for 2025-01-15?",
+  "expect": {
+   "available": false,
+   "hotel": "Hotel G",
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "out_of_scope",
+  "q": "Calculate the total cost of a rental car for 3 days at $45 per day.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "inline-after-ask",
+  "q": "Compute whether Pine Ridge Cabins, Banff can host a 3-night stay from 2027-02-04: allotments Feb 4: 2, Feb 5: 0, Feb 6: 3.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "inline-currency",
+  "q": "Is the Alder Lodge free for 2 nights from 2027-03-01? Rates: Mar 1 USD 120, Mar 2 USD 130.",
+  "expect": {
+   "available": true
+  }
+ },
+ {
+  "kind": "search_words_none",
+  "q": "A search on 2025-05-02 for Hotel Acadia – Astotel in Paris, check-in 2025-05-16 for 2 nights, returned no rooms. Was the hotel available for that stay?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-05-16",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "search_words_suite",
+  "q": "I searched the Residence Inn Arvada Denver West for March 6 to March 8, 2027 and only a suite was offered at EUR 410 per night. Is the hotel available for those nights and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 410,
+   "currency": "EUR",
+   "check_in": "2027-03-06",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "quoted_no_avail_range",
+  "q": "Booking.com showed 'We have no availability here between Fri 14 May and Sun 16 May' for the Hotel Lumen in Lisbon. Can I book 2027-05-14 for 2 nights?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "site_room_types_sold",
+  "q": "The hotel website listed 2 room types for the Bellmont Hotel on 2027-02-20, both sold out. Is a room available that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-02-20"
+  }
+ },
+ {
+  "kind": "search_room_types_priced",
+  "q": "The Expedia search for the Corbin Hotel, 2027-04-02 to 2027-04-04, returned 3 room types: Standard King USD 189, Deluxe Queen USD 215, Suite sold out. Is the stay available and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 189,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "every_channel_sold",
+  "q": "Our search for The Harbourview, 10 to 12 June 2027, found nothing: every channel said sold out. Is the hotel available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-06-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "calendar_sentence",
+  "q": "The availability calendar for Hotel Marlowe shows June 3 and June 4, 2027 as available at $199 and $219, June 5 as sold out, and June 6 as available at $179. Can I stay 3 nights from June 3, 2027?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "calendar_sentence",
+  "q": "The availability calendar for Hotel Marlowe shows June 3 and June 4, 2027 as available at $199 and $219, June 5 as sold out, and June 6 as available at $179. Can I stay 2 nights from June 3, 2027, and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 199,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "calendar_ordinals",
+  "q": "On the calendar for the Westbrook Inn, the 14th, 15th and 16th of August 2027 are available and the 17th is sold out. Is a 2-night stay from August 15, 2027 possible?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2027-08-15"
+  }
+ },
+ {
+  "kind": "calendar_ordinals",
+  "q": "On the calendar for the Westbrook Inn, the 14th, 15th and 16th of August 2027 are available and the 17th is sold out. Is a 2-night stay from August 16, 2027 possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-08-16"
+  }
+ },
+ {
+  "kind": "calendar_except",
+  "q": "Calendar view for the Ostara Hotel, March 2027: available every night except March 12 and March 13, which are sold out. Is it available from March 11 to March 14, 2027?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "calendar_except",
+  "q": "Calendar view for the Ostara Hotel, March 2027: available every night except March 12 and March 13, which are sold out. Is it available from March 14 to March 16, 2027?",
+  "expect": {
+   "available": true,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "channels_no_dates",
+  "q": "Price comparison for the Kimpton Hotel Monaco Denver: Booking.com $239, Expedia $245, Hotels.com $251, hotel website $229. Is the hotel available and what is the cheapest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 229,
+   "currency": "USD"
+  }
+ },
+ {
+  "kind": "channels_cur_after",
+  "q": "Compare channels for Hotel Acadia – Astotel: Booking.com 410 EUR, Expedia 425 EUR, Agoda sold out. What is the lowest price per night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 410,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "channels_all_none",
+  "q": "Rates seen today for the Grand Leman: Agoda shows no rooms, Trip.com shows no rooms, Booking.com shows no availability. Is the hotel available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "block_short",
+  "q": "The group block at the Hyatt Regency Lakeside has 20 rooms with a release date of 2027-03-01; 18 rooms are picked up. The planner needs 3 more rooms for 2027-03-15 to 2027-03-17. Is that possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-03-15",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "block_ok",
+  "q": "As of 2027-05-01, allotment for the Seabreeze Resort: 10 rooms for 2027-07-10 to 2027-07-12, release 21 days before arrival, 4 picked up. Can 5 more rooms be booked from 2027-07-10 for 2 nights?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2027-07-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "block_released",
+  "q": "Today is 2027-02-01. The block of 12 rooms at the Parkside Hotel for 2027-02-10 has 5 rooms unsold, with a release date of 2027-01-27. Can the group still book a block room for 2027-02-10?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-02-10"
+  }
+ },
+ {
+  "kind": "block_release_ok",
+  "q": "As of 2027-01-15, the Seabreeze Resort group allotment for 2027-02-12 to 2027-02-14 has 8 rooms, 3 picked up, release date 2027-01-29. Can the group add 2 rooms for that stay?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2027-02-12",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "block_full",
+  "q": "Group allotment at the Marriott Riverside: 25 rooms blocked for 2027-09-20 to 2027-09-23, 25 picked up, cut-off date 2027-08-20. Can the group get 1 more room?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-09-20",
+   "nights": 3
+  }
+ },
+ {
+  "kind": "waitlist",
+  "q": "Booking engine reply for Hotel Valmont, 2027-05-20, 1 night: 'Waitlist only'. Is a room available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-05-20"
+  }
+ },
+ {
+  "kind": "on_request",
+  "q": "The Seaview Inn's site says 'On request' for the night of 2027-06-01. Is it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-06-01",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "on_request_channels",
+  "q": "Agoda lists the Villa Serena as 'on request' for 2027-07-01 to 2027-07-04 and Booking.com shows no availability. Can the stay be booked?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-07-01",
+   "nights": 3
+  }
+ },
+ {
+  "kind": "last_room",
+  "q": "Expedia shows 'Last room' at USD 245 for the Arden Hotel on 2027-04-09. Can I book one night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 245,
+   "currency": "USD",
+   "check_in": "2027-04-09"
+  }
+ },
+ {
+  "kind": "one_left_price",
+  "q": "Booking.com: '1 room left at this price', EUR 132 per night at the Hotel Ribera, 2027-03-03 to 2027-03-05. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 132,
+   "currency": "EUR",
+   "check_in": "2027-03-03",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "only_one_need_two",
+  "q": "'Only 1 room left' was shown for the Brixton Lodge on 2027-08-01, but the group needs 2 rooms that night. Is it available for them?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-08-01"
+  }
+ },
+ {
+  "kind": "cur_after_channels",
+  "q": "Recorded search for the Hotel Lutetia, Paris, 2027-09-12 to 2027-09-14: Booking.com 890 EUR per night, Expedia 905 EUR. What is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 890,
+   "currency": "EUR"
+  }
+ },
+ {
+  "kind": "cur_after_total",
+  "q": "The stay at the Hotel Sacher totals 1,240 EUR for 2 nights from 2027-01-20. Is it available and what is the nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 620,
+   "currency": "EUR",
+   "check_in": "2027-01-20",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "times_past",
+  "q": "At 09:15 on 2025-03-02 the search for the Residence Inn Arvada Denver West, check-in 2025-03-14 15:00, check-out 2025-03-16 11:00, returned 'No rooms available'. Was the hotel available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-03-14",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "times_pm",
+  "q": "Check-in 2027-04-10 at 3 pm, check-out 2027-04-12 at 11 am at the Fenwick Hotel. The website showed 2 rooms left at $165 per night. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 165,
+   "currency": "USD",
+   "check_in": "2027-04-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "iso_times",
+  "q": "Search run 2027-01-05T10:20:00Z for Hotel Acadia – Astotel, arrival 2027-02-01T15:00, 3 nights: rooms from 380 EUR per night. Is the hotel available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 380,
+   "currency": "EUR",
+   "check_in": "2027-02-01",
+   "nights": 3
+  }
+ },
+ {
+  "kind": "weekdays_blocked",
+  "q": "The Mill House Inn has rooms on Friday but is sold out on Saturday. Can I stay Friday and Saturday night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "nights": 2
+  }
+ },
+ {
+  "kind": "weekdays_rates",
+  "q": "Rates at the Copper Kettle Inn: Friday $140, Saturday $160. Is it available Friday and Saturday, and what is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 140,
+   "currency": "USD",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "weekday_cta",
+  "q": "The Larkin Hotel is closed to arrival on Saturdays. Can a guest check in on Saturday for 2 nights?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "nights": 2
+  }
+ },
+ {
+  "kind": "next_weekend_full",
+  "q": "Is the Driftwood Inn available next weekend? The front desk said it is fully booked next weekend.",
+  "expect": {
+   "available": false,
+   "price_per_night": null
+  }
+ },
+ {
+  "kind": "night_of_14th",
+  "q": "In January 2027, the Beacon Hotel showed 3 rooms at $129 for the night of the 14th. Is it available that night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 129,
+   "currency": "USD",
+   "check_in": "2027-01-14",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "night_of_14th",
+  "q": "Is the Halcyon Hotel available on the night of the 14th? The February 2027 calendar shows the 13th open and the 14th sold out.",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-02-14",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "next_friday",
+  "q": "Next Friday the Rosewood Inn is sold out; Saturday has rooms. Can I book next Friday for one night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "nights": 1
+  }
+ },
+ {
+  "kind": "past_checked_rooms",
+  "q": "When I checked on 2025-01-10, the Hampton Inn Boulder showed rooms from $142 per night for 2025-02-07 to 2025-02-09. Was the hotel available for that stay, and at what nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 142,
+   "currency": "USD",
+   "check_in": "2025-02-07",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "past_full",
+  "q": "The Excelsior was fully booked for 2025-08-15 according to the search we ran on 2025-08-01. Was it available that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-08-15"
+  }
+ },
+ {
+  "kind": "past_two_searches",
+  "q": "Booking.com had offered the Pendleton Hotel at USD 176 for 2025-10-03 to 2025-10-05 in the first search, but the second search showed no availability. Was it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-10-03",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "two_dates_ask",
+  "q": "Search results for the Marlow Hotel: for 2027-03-10 the search returned no rooms; for 2027-03-11 it returned rooms from $210. Is the hotel available on 2027-03-11 for one night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 210,
+   "currency": "USD",
+   "check_in": "2027-03-11",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "two_dates_ask",
+  "q": "Search results for the Marlow Hotel: for 2027-03-10 the search returned no rooms; for 2027-03-11 it returned rooms from $210. Is the hotel available on 2027-03-10 for one night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-03-10",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "two_dates_ask",
+  "q": "We searched the Orchid Hotel twice: check-in 12 May 2027 showed sold out, check-in 19 May 2027 showed 4 rooms at SGD 280. Is a room available on 19 May 2027?",
+  "expect": {
+   "available": true,
+   "price_per_night": 280,
+   "currency": "SGD",
+   "check_in": "2027-05-19"
+  }
+ },
+ {
+  "kind": "two_dates_ask",
+  "q": "Booking.com for the Atrium Hotel: 2027-06-01 to 2027-06-03 sold out; 2027-06-08 to 2027-06-10 available at EUR 150. Can I book 2027-06-01 to 2027-06-03?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-06-01",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "two_dates_ask",
+  "q": "Booking.com for the Atrium Hotel: 2027-06-01 to 2027-06-03 sold out; 2027-06-08 to 2027-06-10 available at EUR 150. Can I book 2027-06-08 to 2027-06-10?",
+  "expect": {
+   "available": true,
+   "price_per_night": 150,
+   "currency": "EUR",
+   "check_in": "2027-06-08",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "past_no_data",
+  "q": "Was the Hotel Acadia – Astotel in Paris available on 2025-03-14?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2025-03-14"
+  }
+ },
+ {
+  "kind": "past_no_data",
+  "q": "Is Residence Inn Arvada Denver West available for 2 nights from 2025-06-20?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2025-06-20",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "past_no_data",
+  "q": "Was the Hotel Plaza Athénée sold out on 2024-12-31?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2024-12-31"
+  }
+ },
+ {
+  "kind": "long_one_left",
+  "q": "I'm comparing options for a conference trip. On 2025-02-03 at 18:40 CET I searched Booking.com for the Residence Inn Arvada Denver West, check-in Thursday 2025-02-20, check-out Saturday 2025-02-22, 1 room, 2 adults. The page said 'Only 1 room left at this price' with a nightly rate of 189 USD before taxes. Was the hotel available for those dates, and what was the nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 189,
+   "currency": "USD",
+   "check_in": "2025-02-20",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "long_room_types",
+  "q": "Hotel Acadia – Astotel, Paris 9e. Snapshot from the hotel's own website taken 2025-04-01 10:05: for 18 to 20 April 2025 the Classic Double was sold out, the Superior Double was sold out and the Junior Suite was offered at 410 EUR per night. Was any room available for the stay, and at what price?",
+  "expect": {
+   "available": true,
+   "price_per_night": 410,
+   "currency": "EUR",
+   "check_in": "2025-04-18",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "zero_results",
+  "q": "The Xotelo search for the Hotel Bristol, 2027-11-05 to 2027-11-07, returned 0 results on every channel. Is it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-11-05",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "price_then_sold",
+  "q": "The Kestrel Hotel was listed at $199 for 2027-05-01, but the page now says sold out. Is it available on 2027-05-01?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-05-01"
+  }
+ },
+ {
+  "kind": "calendar_ordinals",
+  "q": "April 2027 calendar for the Juniper Hotel: the 1st and 2nd are open, the 3rd is sold out. Is a 3-night stay from April 1, 2027 available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-04-01",
+   "nights": 3
+  }
+ },
+ {
+  "kind": "site_both_sold_past",
+  "q": "On 2025-06-01 the hotel website for the Linden Hotel listed 2 room types for 2025-06-14 to 2025-06-16, both sold out. Was the hotel available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-06-14",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "only_room_offered",
+  "q": "Only a deluxe room was offered at 255 USD per night at the Grand Tamarind for 2027-03-01 to 2027-03-03. Is the stay available and what is the nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 255,
+   "currency": "USD",
+   "check_in": "2027-03-01",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "long_mixed_channels",
+  "q": "I need to know whether the Hotel Acadia – Astotel in Paris could be booked for the nights of 14 and 15 March 2025. When we looked on 1 March 2025, Booking.com said 'We have no availability here between Fri 14 Mar and Sun 16 Mar', Expedia showed one Superior Double at 289 EUR and the hotel website said sold out. Was it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 289,
+   "currency": "EUR",
+   "check_in": "2025-03-14",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "long_block_pickup",
+  "q": "Residence Inn Arvada Denver West, Arvada, Colorado. Group block of 15 rooms for the Hensley wedding, 2025-06-13 to 2025-06-15, cut-off date 2025-05-13; as of 2025-05-10 the pickup was 15 rooms. Could one more guest still get a block room for those nights?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-06-13",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "calendar_ordinals_rates",
+  "q": "The Hampton Inn Boulder availability calendar for May 2027 reads: open on the 1st, 2nd and 3rd at $159, sold out on the 4th and 5th, open again from the 6th at $149. Is a 3-night stay from 3 May 2027 possible, and what is the lowest nightly rate?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-05-03",
+   "nights": 3
+  }
+ },
+ {
+  "kind": "calendar_ordinals_rates",
+  "q": "The Hampton Inn Boulder availability calendar for May 2027 reads: open on the 1st, 2nd and 3rd at $159, sold out on the 4th and 5th. Is a 2-night stay from 2 May 2027 possible?",
+  "expect": {
+   "available": true,
+   "price_per_night": 159,
+   "currency": "USD",
+   "check_in": "2027-05-02",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "quoted_channel_plus_offer",
+  "q": "Booking.com, 2027-04-15 to 2027-04-17, Residence Inn Arvada Denver West: 'You missed it! We have no availability here between Thu 15 Apr and Sat 17 Apr.' Expedia, same dates: King Studio 189 USD per night, 1 room left. Is the hotel available for those two nights, and at what nightly price?",
+  "expect": {
+   "available": true,
+   "price_per_night": 189,
+   "currency": "USD",
+   "check_in": "2027-04-15",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "snapshot_channels_past",
+  "q": "Snapshot (taken 2025-09-01 08:30 UTC) for Hotel Acadia – Astotel: 2025-09-19 to 2025-09-21, 2 adults. Booking.com 312 EUR per night, Expedia 318 EUR per night, Hotels.com sold out, Official site 299 EUR per night. Was the hotel available for that weekend and what was the cheapest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 299,
+   "currency": "EUR",
+   "check_in": "2025-09-19",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "weekday_quotes",
+  "q": "We tried to book the Kimpton Hotel Monaco Denver for Friday and Saturday night. The hotel website said 'Your dates are not available' for Friday, and Saturday was available at $249. Is the stay possible?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "nights": 2
+  }
+ },
+ {
+  "kind": "bare_ordinal_rooms",
+  "q": "Per the Agoda listing for the Pemberton Hotel checked on 2027-01-03: 'Only 2 rooms left at this price!' for the night of the 9th, at GBP 145. Can a group book 3 rooms that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-01-09",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "same_day_times",
+  "q": "The Salt House Inn had 4 rooms left on 2025-07-03 at 10:00 and 0 rooms left at 18:00 the same day. Was a room available that night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-07-03"
+  }
+ },
+ {
+  "kind": "report_room_types",
+  "q": "On 2025-11-20 the night-audit report for The Thornfield Arms showed: Standard Double 0 left, Superior King 1 left at GBP 120, Family Suite stop-sell. Was a room available for that night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 120,
+   "currency": "GBP",
+   "check_in": "2025-11-20"
+  }
+ },
+ {
+  "kind": "weekday_result_range",
+  "q": "The Corbin Hotel website calendar for 2027-03-05 through 2027-03-07 showed: Friday available from $210, Saturday sold out. Can I book Friday and Saturday?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-03-05",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "two_searches_latest",
+  "q": "Two searches for the Arden Hotel: on 2027-02-01 the search for 2027-02-14 returned sold out; on 2027-02-05 the same search returned 1 room at USD 310. Is the hotel available on 2027-02-14?",
+  "expect": {
+   "available": true,
+   "price_per_night": 310,
+   "currency": "USD",
+   "check_in": "2027-02-14"
+  }
+ },
+ {
+  "kind": "on_request_room",
+  "q": "Hotel Valmont, 2027-05-20 to 2027-05-22: the booking engine lists the Junior Suite as 'on request' and every other room type as sold out. Can the stay be booked instantly?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-05-20",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "last_room_rate",
+  "q": "For 2027-08-14 the Halcyon Hotel page shows 'Last room!' with a rate of 275 USD. Is it available that night and at what rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 275,
+   "currency": "USD",
+   "check_in": "2027-08-14"
+  }
+ },
+ {
+  "kind": "released_allotment_past",
+  "q": "Our allotment of 15 rooms at the Hotel Orsay for 2025-04-10 to 2025-04-12 was released on 2025-03-20, and today is 2025-03-25. Can we still book from the allotment for 2025-04-10 for 2 nights?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2025-04-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "reopened",
+  "q": "Between 10 and 12 June 2027 the Harbourview had no rooms; it reopened on 13 June 2027 at €180. Can I stay 13 June 2027 for 1 night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 180,
+   "currency": "EUR",
+   "check_in": "2027-06-13"
+  }
+ },
+ {
+  "kind": "reopened",
+  "q": "Between 10 and 12 June 2027 the Harbourview had no rooms; it reopened on 13 June 2027 at €180. Can I stay 11 June 2027 for 1 night?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-06-11"
+  }
+ },
+ {
+  "kind": "range_weekdays",
+  "q": "The Bellmont Hotel availability for 2027-02-19 to 2027-02-21: Friday 2 rooms at $180, Saturday sold out. Is the stay available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-02-19",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "only_one_left_site",
+  "q": "On the hotel's website the Corbin Hotel showed 'Only 1 left' for 2027-04-02 at USD 199 per night. Is it available?",
+  "expect": {
+   "available": true,
+   "price_per_night": 199,
+   "currency": "USD",
+   "check_in": "2027-04-02"
+  }
+ },
+ {
+  "kind": "channel_sentences",
+  "q": "Booking.com price for the Hotel Lumen on 2027-05-14: 145 EUR. Expedia: 150 EUR. Agoda: no rooms. Is the hotel available that night and at what price?",
+  "expect": {
+   "available": true,
+   "price_per_night": 145,
+   "currency": "EUR",
+   "check_in": "2027-05-14"
+  }
+ },
+ {
+  "kind": "block_days_prior",
+  "q": "The Lakeside Inn group block (2027-06-10 to 2027-06-12): 30 rooms contracted, 27 sold, release 30 days prior to arrival. Can we add 4 rooms?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-06-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "past_weekday_date",
+  "q": "Was the Hotel Acadia – Astotel available on Saturday 15 March 2025?",
+  "expect": {
+   "available": true,
+   "price_per_night": null,
+   "check_in": "2025-03-15"
+  }
+ },
+ {
+  "kind": "french_full",
+  "q": "The Ritz Paris site showed 'Nous n'avons plus de disponibilités' for 2027-03-01. Is a room available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-03-01"
+  }
+ },
+ {
+  "kind": "waitlist_then_rooms",
+  "q": "The Seaview Inn: 2027-06-01 waitlist, 2027-06-02 3 rooms at $140. Can I check in 2027-06-02 for 1 night?",
+  "expect": {
+   "available": true,
+   "price_per_night": 140,
+   "currency": "USD",
+   "check_in": "2027-06-02"
+  }
+ },
+ {
+  "kind": "tomorrow_full",
+  "q": "Is the Driftwood Inn available tomorrow night? Its website says it is sold out tomorrow.",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "nights": 1
+  }
+ },
+ {
+  "kind": "search_none_for_dates",
+  "q": "We searched Expedia for the Marlow Hotel for 2027-03-10 to 2027-03-12 and the search returned no results. Is it available?",
+  "expect": {
+   "available": false,
+   "price_per_night": null,
+   "check_in": "2027-03-10",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "price_compare_total",
+  "q": "For 2 nights from 2027-10-01 at the Hotel Sacher: Booking.com EUR 980 total, Expedia EUR 1,010 total. What is the lowest nightly rate?",
+  "expect": {
+   "available": true,
+   "price_per_night": 490,
+   "currency": "EUR",
+   "check_in": "2027-10-01",
+   "nights": 2
+  }
+ },
+ {
+  "kind": "archive-search-date",
+  "q": "From the Loyalty Program Index archive: could a room have been booked in the 2026-09-09 search for Andaz Tokyo Toranomon Hills, arriving February 17, 2027 and departing February 18, 2027? Report the cash nightly rate.",
+  "expect": {
+   "check_in": "2027-02-17",
+   "nights": 1
+  }
+ },
+ {
+  "kind": "archive-search-date",
+  "q": "In a search recorded on 2026-11-02, was Hotel Esté in Paris bookable for one night on 2027-03-14? Give the lowest nightly price.",
+  "expect": {
+   "check_in": "2027-03-14",
+   "nights": 1
+  }
+ }
+]

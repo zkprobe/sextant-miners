@@ -141,13 +141,23 @@ INTENT_FIELDS = {
 }
 
 
+# Registrations whose mapping also hands the node the answer sentence and its reason. The three registrations that
+# passed validation with their first mapping keep that exact file, because its hash is the one registered on chain.
+ANSWER_MAPPED = {6643, 6969, 6733, 6970, 6829}
+# Registrations served without intent_mapping, so the node reads the whole answer (generic-judge Intents).
+NO_MAPPING = set()  # the node schema requires intent_mapping for these descriptors
+
+
 def descriptor(m):
     params = [{"name": "question", "type": "string", "intents": ["*"], "description": QUESTION}]
     optional = [{"name": n, "type": t, "intents": ["*"], "description": d} for n, t, d in m["params"]]
     mapping_input = {"question": {"from": "question"}}
     mapping_input.update({ours: {"from": theirs} for ours, theirs in m["inputs"].items()})
-    mapping = {m["intent"]: {"endpoint": m["route"], "input": mapping_input,
-                             "output": {f: {"path": f} for f in INTENT_FIELDS[m["intent"]]}}}
+    output = {f: {"path": f} for f in INTENT_FIELDS[m["intent"]]}
+    if m["registration_id"] in ANSWER_MAPPED:
+        output["answer"] = {"path": "answer"}
+        output["reason"] = {"path": "reason"}
+    mapping = {m["intent"]: {"endpoint": m["route"], "input": mapping_input, "output": output}}
     props = {"question": {"type": "string", "description": QUESTION}}
     props.update({n: {"type": t, "description": d} for n, t, d in m["params"]})
     out_props = {"answer": {"type": "string"}, "reason": {"type": "string"}, "confidence": {"type": "number"},
@@ -165,7 +175,7 @@ def descriptor(m):
         }],
         "input_schema": {"type": "object", "properties": props},
         "output_schema": {"type": "object", "properties": out_props},
-        "intent_mapping": mapping,
+        **({} if m["registration_id"] in NO_MAPPING else {"intent_mapping": mapping}),
         "semantics": {"signal_mapping": {"label_field": m["label"], "reason_field": "reason", "confidence_field": "confidence"},
                       "supported_intents": [m["intent"]]},
     }

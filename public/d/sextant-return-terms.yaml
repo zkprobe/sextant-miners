@@ -88,6 +88,10 @@ intent_mapping:
         path: verified
       sources:
         path: sources
+      answer:
+        path: answer
+      reason:
+        path: reason
 semantics:
   signal_mapping:
     label_field: verified

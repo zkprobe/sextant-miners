@@ -113,6 +113,10 @@ intent_mapping:
         path: price_per_night
       currency:
         path: currency
+      answer:
+        path: answer
+      reason:
+        path: reason
 semantics:
   signal_mapping:
     label_field: available
