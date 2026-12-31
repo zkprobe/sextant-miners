@@ -40,8 +40,6 @@ endpoints:
         description: The retailer, for example Target, John Lewis, IKEA or Best Buy.
 input_schema:
   type: object
-  required:
-  - question
   properties:
     question:
       type: string
@@ -71,6 +69,25 @@ output_schema:
       type: array
     verified:
       type: boolean
+intent_mapping:
+  RETURN_POLICY_VERIFY_GENERAL:
+    endpoint: /return-terms
+    input:
+      question:
+        from: question
+      retailer:
+        from: retailer
+    output:
+      retailer:
+        path: retailer
+      return_window_days:
+        path: return_window_days
+      conditions:
+        path: conditions
+      verified:
+        path: verified
+      sources:
+        path: sources
 semantics:
   signal_mapping:
     label_field: verified
